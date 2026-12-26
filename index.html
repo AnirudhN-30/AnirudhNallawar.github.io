@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=20261225-8">
-  <link rel="stylesheet" href="home-minimal.css?v=20261226-portrait-tight">
-  <script defer src="script.js?v=20261226-publications"></script>
+  <link rel="stylesheet" href="home-minimal.css?v=20261226-cast-layer">
+  <script defer src="script.js?v=20261226-cast"></script>
   <script defer src="project-previews.js?v=20261226-autoplay"></script></head>
 <body class="minimal-home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
       <div class="hero-background" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       <div class="hero-copy reveal">
         <p class="status"><i></i> Open to work</p>
-        <h1>Building intelligence for <em>robots.</em></h1>
+        <h1>Building<br>intelligence for<br><em>robots.</em></h1>
         <p class="hero-intro">I’m a robotics engineer and graduate student at WPI, currently working on autonomous quadrotor flight using reinforcement learning and classical control. My experience spans robotics software, control systems, and embedded firmware. I enjoy building reliable software for real hardware.</p>
         <div class="actions">
           <a class="button primary" href="#projects">See the work <span>→</span></a>
@@ -49,9 +49,26 @@
         </div>
       </div>
       <div class="hero-visual reveal" aria-label="Portrait of Anirudh Nallawar">
+        <div class="portrait-scene"><div class="portrait-clouds" aria-hidden="true"><svg class="sky-cloud" viewBox="0 0 120 55" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 46C6 46 5 23 22 21C22 3 48 0 56 16C69 4 91 14 89 28C111 21 124 46 101 46Z"/></svg><svg class="sky-cloud" viewBox="0 0 120 55" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 46C6 46 5 23 22 21C22 3 48 0 56 16C69 4 91 14 89 28C111 21 124 46 101 46Z"/></svg><svg class="sky-cloud" viewBox="0 0 120 55" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 46C6 46 5 23 22 21C22 3 48 0 56 16C69 4 91 14 89 28C111 21 124 46 101 46Z"/></svg></div>
+        <svg class="fishing-robot" viewBox="0 0 190 300" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <g class="robot-body">
+            <path d="M135 19v-6"/><circle cx="135" cy="10" r="3" fill="currentColor" stroke="none"/>
+            <rect x="119" y="20" width="32" height="25" rx="8" fill="var(--ink)"/>
+            <circle cx="129" cy="31" r="2" fill="currentColor"/><circle cx="141" cy="31" r="2" fill="currentColor"/>
+            <path d="M131 38h8M135 45v5"/>
+            <rect x="122" y="50" width="26" height="27" rx="6" fill="var(--ink)"/>
+            <path d="M128 57h13M128 62h7M123 55l-14 12-12-8M146 56l-12 13-20-5"/>
+            <circle cx="109" cy="67" r="3" fill="var(--ink)"/>
+            <path d="M129 78h-15v19l-9 4M142 78h-15v22l-9 4"/>
+          </g>
+          <path class="fishing-rod" d="M111 70Q75 27 25 23" stroke-width="2.5"/>
+          <g class="fishing-line"><path d="M25 23Q13 105 27 180T25 280" stroke-width="1" opacity=".55"/>
+          <path class="fishing-hook" d="M25 280v5q0 6 5 3" stroke-width="1.5"/></g>
+        </svg>
+        <div class="drone-airspace" aria-hidden="true"><svg class="tiny-drone" viewBox="0 0 52 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M17 16l-7-7m25 7 7-7M18 17l-8 5m24-5 8 5"/><rect x="18" y="11" width="16" height="10" rx="4" fill="var(--ink)"/><circle cx="26" cy="16" r="2"/><g class="drone-rotors"><ellipse cx="9" cy="7" rx="8" ry="2"/><ellipse cx="43" cy="7" rx="8" ry="2"/><ellipse cx="9" cy="23" rx="8" ry="2"/><ellipse cx="43" cy="23" rx="8" ry="2"/></g></svg><svg class="tiny-drone" viewBox="0 0 52 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M17 16l-7-7m25 7 7-7M18 17l-8 5m24-5 8 5"/><rect x="18" y="11" width="16" height="10" rx="4" fill="var(--ink)"/><circle cx="26" cy="16" r="2"/><g class="drone-rotors"><ellipse cx="9" cy="7" rx="8" ry="2"/><ellipse cx="43" cy="7" rx="8" ry="2"/><ellipse cx="9" cy="23" rx="8" ry="2"/><ellipse cx="43" cy="23" rx="8" ry="2"/></g></svg></div>
         <div class="profile-circle">
           <img src="assets/profile.jpeg" alt="Anirudh Nallawar in Boulder, Colorado">
-        </div>
+        </div></div>
       </div>
     </section>
 
@@ -217,7 +234,7 @@
 
   <footer class="footer border-top">
     <div class="shell footer-grid"><div><a class="wordmark" href="#top">Anirudh <span>Nallawar</span></a><p>Robotics engineer · Worcester, MA</p></div><div><a href="https://github.com/AnirudhN-30" target="_blank" rel="noreferrer">GitHub</a><a href="https://www.linkedin.com/in/anirudh-nallawar" target="_blank" rel="noreferrer">LinkedIn</a><a href="mailto:anirudhnallawar02@gmail.com">Email</a></div></div>
-    <div class="shell copyright"><span>© 2026 Anirudh Nallawar</span><span>Designed for the physical world.</span></div>
+    <div class="shell copyright"><span>© 2026 Anirudh Nallawar</span></div>
   </footer>
 </body>
 </html>

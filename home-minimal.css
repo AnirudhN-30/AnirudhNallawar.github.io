@@ -323,3 +323,141 @@ html .minimal-home .role-project .project-summary {
     transform-origin: 56% 35%;
   }
 }
+
+/* Overlapping phrases reserve room for the longest headline. */
+html .minimal-home .headline-phrases { display: grid; }
+html .minimal-home .headline-phrase {
+  grid-area: 1 / 1; opacity: 0;
+  animation: headline-cycle 12s ease-in-out infinite;
+}
+html .minimal-home .headline-phrase:nth-child(2) { animation-delay: 4s; }
+html .minimal-home .headline-phrase:nth-child(3) { animation-delay: 8s; }
+@keyframes headline-cycle {
+  0% { opacity: 0; transform: translateY(6px); }
+  3%, 29% { opacity: 1; transform: translateY(0); }
+  33%, 100% { opacity: 0; transform: translateY(-6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html .minimal-home .headline-phrase { animation: none; transform: none; }
+  html .minimal-home .headline-phrase:first-child { opacity: 1; }
+}
+
+/* One-time scroll entrances; content stays visible without JavaScript. */
+html body.minimal-home .scroll-reveal {
+  opacity: 0;
+  transform: translate(var(--reveal-x, 0px), var(--reveal-y, 24px));
+  transition: opacity 480ms ease, transform 480ms cubic-bezier(.2,.65,.3,1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+html body.minimal-home .scroll-reveal.scroll-shown,
+html body.minimal-home .scroll-reveal:focus-within {
+  opacity: 1; transform: none;
+}
+@media (max-width: 760px) {
+  html body.minimal-home .scroll-reveal { --reveal-x: 0px !important; --reveal-y: 20px !important; --reveal-delay: 0ms !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body.minimal-home .scroll-reveal { opacity: 1; transform: none; transition: none; }
+}
+
+html .minimal-home .headline-phrase em { white-space: nowrap; }
+@media (max-width: 480px) {
+  html .minimal-home #top h1.rotating-headline { font-size: clamp(1.85rem, 7.9vw, 2.4rem); }
+}
+
+html .minimal-home .portrait-scene { position: relative; width: 100%; max-width: 310px; margin-left: auto; }
+html .minimal-home .fishing-robot { position: absolute; width: 190px; height: 300px; left: -102px; top: -78px; color: var(--ember); pointer-events: none; z-index: 2; }
+html .minimal-home .drone-airspace { position: absolute; left: -78px; top: 110px; width: 65px; height: 220px; pointer-events: none; color: var(--ember); opacity: .7; }
+html .minimal-home .tiny-drone { position: absolute; width: 36px; height: 22px; }
+html .minimal-home .tiny-drone:nth-child(2) { top: 100px; left: 20px; width: 30px; opacity: .7; }
+html .minimal-home .fishing-line { transform-origin: 25px 23px; animation: line-sway 5s ease-in-out infinite alternate; }
+@keyframes line-sway { to { transform: rotate(4deg); } }
+@media (max-width: 760px) {
+ html .minimal-home .portrait-scene { max-width: 220px; margin-left: 0; margin-top: 65px; }
+ html .minimal-home .drone-airspace { display: none; }
+ html .minimal-home .fishing-robot { left: -55px; }
+}
+@media (prefers-reduced-motion: reduce) {
+ html .minimal-home .fishing-line { animation: none; }
+}
+
+/* A quiet sky around the portrait, beneath the robot and flight paths. */
+html .minimal-home .portrait-clouds { position: absolute; inset: -95px -12px -16px -90px; pointer-events: none; color: var(--ember); }
+html .minimal-home .sky-cloud { position: absolute; width: 95px; opacity: .24; animation: cloud-drift 18s ease-in-out infinite alternate; }
+html .minimal-home .sky-cloud:nth-child(1) { top: 0; right: 20px; }
+html .minimal-home .sky-cloud:nth-child(2) { top: 48%; left: 0; width: 74px; animation-duration: 23s; animation-delay: -9s; }
+html .minimal-home .sky-cloud:nth-child(3) { bottom: -12px; right: 15px; width: 115px; animation-duration: 26s; animation-delay: -15s; }
+html .minimal-home .tiny-drone:nth-child(3) { top: -55px; left: 22px; width: 26px; opacity: .6; }
+html .minimal-home .tiny-drone:nth-child(4) { top: 175px; left: -15px; width: 32px; opacity: .8; }
+html .minimal-home .tiny-drone:nth-child(5) { top: 35px; left: -18px; width: 24px; opacity: .5; }
+@keyframes cloud-drift { from { transform: translateX(-10px); } to { transform: translateX(18px); } }
+@media (max-width: 760px) {
+ html .minimal-home .portrait-clouds { inset: -65px 0 0; }
+ html .minimal-home .sky-cloud:nth-child(2), html .minimal-home .sky-cloud:nth-child(3) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+ html .minimal-home .sky-cloud { animation: none; }
+}
+
+/* Viewport-wide sky remains behind the content throughout the page. */
+html body.minimal-home .page-sky {
+  position: fixed; inset: 0; overflow: hidden; pointer-events: none;
+  z-index: 0; color: var(--ember);
+}
+html body.minimal-home #main, html body.minimal-home > footer { position: relative; z-index: 1; }
+html .minimal-home .page-sky svg {
+  position: absolute; animation: page-sky-float var(--sky-duration) ease-in-out var(--sky-delay) infinite alternate;
+}
+html .minimal-home .page-sky-cloud { width: 100px; opacity: .14; }
+html .minimal-home .page-sky-drone { width: 32px; opacity: .17; }
+@keyframes page-sky-float {
+  from { transform: translate(-12px, 10px) rotate(-2deg); }
+  to { transform: translate(var(--sky-drift), -22px) rotate(3deg); }
+}
+@media (max-width: 760px) {
+  html .minimal-home .page-sky svg:nth-child(n+5) { display: none; }
+  html .minimal-home .page-sky-cloud { width: 65px; opacity: .10; }
+  html .minimal-home .page-sky-drone { width: 24px; opacity: .12; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html .minimal-home .page-sky svg { animation: none; }
+}
+
+/* Small humanoid companions identify sections without adding more ambient motion. */
+.minimal-home .has-section-robot { display: flex; align-items: center; gap: 12px; }
+.minimal-home .section-robot {
+  width: 62px;
+  height: 59px;
+  flex: 0 0 auto;
+  overflow: visible;
+  fill: none;
+  stroke: var(--ember);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.minimal-home .tab-robot { width: 39px; height: 37px; stroke-width: 1.8; }
+.minimal-home .project-role-tabs .has-section-robot { gap: 7px; }
+.minimal-home .companion-body { transform-origin: 24px 60px; transition: transform 280ms ease; }
+.minimal-home .has-section-robot:hover .companion-body,
+.minimal-home .has-section-robot:focus-visible .companion-body { transform: translateY(-3px) rotate(-4deg); }
+.minimal-home .robot-wave { transform-origin: 34px 35px; transition: transform 280ms ease; }
+.minimal-home #contact h2:hover .robot-wave { transform: rotate(-16deg); }
+@media (max-width: 760px) {
+  .minimal-home .section-robot { width: 47px; height: 45px; }
+  .minimal-home .tab-robot { width: 29px; height: 28px; }
+  .minimal-home .has-section-robot { gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .minimal-home .companion-body, .minimal-home .robot-wave { transition: none; transform: none !important; }
+}
+
+/* Let the cast travel beyond the SVG canvas and above the portrait. */
+html .minimal-home #top.hero,
+html .minimal-home #top .hero-visual,
+html .minimal-home .portrait-scene,
+html .minimal-home .fishing-robot { overflow: visible; }
+html .minimal-home #top .hero-visual { z-index: 3; }
+html .minimal-home .portrait-scene .profile-circle { position: relative; z-index: 0; }
+html .minimal-home .fishing-robot { z-index: 4; }

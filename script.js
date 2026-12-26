@@ -44,20 +44,41 @@ function initializePageOrder() {
 }
 
 function initializeReveals() {
-  const items = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window)) {
-    items.forEach((item) => item.classList.add('visible'));
-    return;
-  }
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const items = [...document.querySelectorAll(
+    '#work .work-item, .featured-grid .project-tile, #publications .publication-entry, ' +
+    '#skills .skill-cluster, .education-row, #recognition .work-item, #about .section-heading, #contact'
+  )];
+  if (motion.matches || !('IntersectionObserver' in window)) return;
+  document.querySelectorAll('#work .work-item').forEach((item, index) => {
+    item.style.setProperty('--reveal-x', index % 2 === 0 ? '-42px' : '42px');
+    item.style.setProperty('--reveal-y', '0px');
+  });
+  document.querySelectorAll('.featured-grid .project-tile').forEach((item, index) => {
+    item.style.setProperty('--reveal-delay', `${index * 110}ms`);
+  });
+  const show = (item) => {
+    item.classList.add('scroll-shown');
+    observer.unobserve(item);
+  };
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
+      if (entry.isIntersecting || entry.boundingClientRect.bottom < 0) show(entry.target);
     });
-  }, { threshold: 0.12 });
-  items.forEach((item) => observer.observe(item));
+  }, { threshold: 0, rootMargin: '60px 0px 60px 0px' });
+  items.forEach((item) => {
+    // Content already on screen, including direct anchor destinations, stays visible.
+    if (item.getBoundingClientRect().top < window.innerHeight) return;
+    item.classList.add('scroll-reveal');
+    item.addEventListener('focusin', () => show(item));
+    observer.observe(item);
+  });
+  motion.addEventListener('change', (event) => {
+    if (event.matches) {
+      items.forEach((item) => item.classList.add('scroll-shown'));
+      observer.disconnect();
+    }
+  });
 }
 
 function initializeSkillsSlider() {
@@ -264,3 +285,136 @@ window.addEventListener('DOMContentLoaded', () => {
   initializeProjectRoles();
   initializeCustomCursor();
 });
+
+// Slow, bounded flight paths keep decorative drones away from text and controls.
+function initializeDroneScene() {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const wide = window.matchMedia('(min-width: 761px)');
+  const drones = [...document.querySelectorAll('.tiny-drone')];
+  const animations = new Map();
+  function fly(drone, from = {x: 0, y: 0}) {
+    if (reduced.matches || !wide.matches || document.hidden) return;
+    const to = {x: Math.random() * 22, y: Math.random() * 85};
+    const animation = drone.animate([
+      {transform: `translate(${from.x}px, ${from.y}px) rotate(-3deg)`},
+      {transform: `translate(${to.x}px, ${to.y}px) rotate(3deg)`}
+    ], {duration: 4500 + Math.random() * 3500, easing: 'ease-in-out', fill: 'forwards'});
+    animations.set(drone, animation);
+    animation.onfinish = () => fly(drone, to);
+  }
+  function restart() {
+    animations.forEach(animation => animation.cancel());
+    animations.clear();
+    drones.forEach(drone => fly(drone));
+  }
+  reduced.addEventListener('change', restart);
+  wide.addEventListener('change', restart);
+  document.addEventListener('visibilitychange', restart);
+  restart();
+}
+window.addEventListener('DOMContentLoaded', initializeDroneScene);
+
+function initializePageSky() {
+  if (!document.body.classList.contains('minimal-home')) return;
+  const cloud = document.querySelector('.sky-cloud');
+  const drone = document.querySelector('.tiny-drone');
+  if (!cloud || !drone) return;
+  const layer = document.createElement('div');
+  layer.className = 'page-sky';
+  layer.setAttribute('aria-hidden', 'true');
+  const positions = [[7,12],[84,8],[31,32],[94,45],[5,68],[70,76],[40,92],[54,10],[18,52],[83,93],[58,57],[96,24]];
+  positions.forEach(([x,y], index) => {
+    const icon = (index % 2 === 0 ? cloud : drone).cloneNode(true);
+    icon.setAttribute('class', index % 2 === 0 ? 'page-sky-cloud' : 'page-sky-drone');
+    icon.style.left = `${x}%`;
+    icon.style.top = `${y}%`;
+    icon.style.setProperty('--sky-duration', `${22 + Math.random() * 20}s`);
+    icon.style.setProperty('--sky-delay', `${-Math.random() * 30}s`);
+    icon.style.setProperty('--sky-drift', `${12 + Math.random() * 24}px`);
+    layer.appendChild(icon);
+  });
+  document.body.prepend(layer);
+}
+window.addEventListener('DOMContentLoaded', initializePageSky);
+
+// Section companions share the portrait robot's simple outline style.
+function initializeSectionRobots() {
+  if (!document.body.classList.contains('minimal-home')) return;
+  const props = {
+    toolbox: '<rect x="39" y="39" width="23" height="17" rx="3"/><path d="M46 39v-5h9v5M39 46h23M49 44v5"/>',
+    assembly: '<rect x="43" y="33" width="17" height="14" rx="4"/><path d="M51 33v-4M47 48v8m9-8v8M43 40h-5m22 0h5"/><circle cx="48" cy="39" r="1"/><circle cx="55" cy="39" r="1"/>',
+    paper: '<path d="M38 31l13 3 13-3v23l-13 3-13-3ZM51 34v23M42 38l5 1m8 0 5-1m-18 7 5 1m8 0 5-1"/>',
+    laptop: '<path d="M37 35h26l-3 18H40ZM35 56h30M46 42l-3 3 3 3m8-6 3 3-3 3"/>',
+    books: '<path d="M39 43h23v7H39zM42 36h20v7H42zM37 50h25v7H37zM44 39h13M42 53h15"/>',
+    trophy: '<path d="M44 30h16v10a8 8 0 0 1-16 0ZM44 33h-6v5q0 7 8 7m14-12h6v5q0 7-8 7M52 48v8m-7 0h14"/>',
+    camera: '<rect x="38" y="35" width="26" height="19" rx="3"/><path d="M43 35l3-5h10l3 5"/><circle cx="51" cy="44" r="6"/><path d="M59 39h1"/>',
+    wave: '<g class="robot-wave"><path d="M34 35l12-9V15m0 5 5-6m-5 6-5-6"/></g>',
+    controls: '<rect x="38" y="33" width="26" height="21" rx="4"/><path d="M44 43h8m-4-4v8"/><circle cx="58" cy="41" r="2"/><path d="M56 48h4"/>',
+    learning: '<path d="M38 42h25M43 36l6 6m10-6-6 6M39 34h9m8 0h9M46 46h12"/><rect x="47" y="39" width="10" height="8" rx="2"/>',
+    circuit: '<rect x="39" y="32" width="24" height="24" rx="3"/><rect x="46" y="39" width="10" height="10" rx="1"/><path d="M49 35v4m5-4v4m-5 10v4m5-4v4m-12-11h4m10 0h4m-18 5h4m10 0h4"/>'
+  };
+  function add(selector, prop, tab = false) {
+    const target = document.querySelector(selector);
+    if (!target || target.querySelector('.section-robot')) return;
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 72 68');
+    svg.setAttribute('class', `section-robot${tab ? ' tab-robot' : ''}`);
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    svg.innerHTML = '<g class="companion-body"><path d="M24 11V7"/><circle cx="24" cy="5" r="2"/><rect x="12" y="13" width="24" height="19" rx="6"/><circle cx="19" cy="21" r="1.5"/><circle cx="29" cy="21" r="1.5"/><path d="M21 27h6M24 32v4"/><rect x="15" y="36" width="19" height="17" rx="4"/><path d="M20 41h9M20 53v8h-6m15-8v8h6M15 39l-6 9 7 2M34 40l6 4"/></g>' + props[prop];
+    target.classList.add('has-section-robot');
+    target.prepend(svg);
+  }
+  [['#work h2','toolbox'],['#projects h2','assembly'],['#publications h2','paper'],['#skills h2','laptop'],['.education h2','books'],['#recognition h2','trophy'],['#about h2','camera'],['#contact h2','wave']].forEach(([selector, prop]) => add(selector, prop));
+  [['controls','controls'],['learning','learning'],['embedded','circuit'],['perception','camera'],['all','assembly']].forEach(([role, prop]) => add(`[data-project-role="${role}"]`, prop, true));
+}
+window.addEventListener('DOMContentLoaded', initializeSectionRobots);
+
+function initializeFishingCast() {
+  const robot = document.querySelector('.fishing-robot');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!robot || reduced.matches) return;
+  const rod = robot.querySelector('.fishing-rod');
+  const line = robot.querySelector('.fishing-line');
+  const cord = line?.querySelector('path');
+  const hook = robot.querySelector('.fishing-hook');
+  if (!rod || !cord || !hook) return;
+  const originalCord = cord.getAttribute('d');
+  const originalHook = hook.getAttribute('d');
+  let frame;
+  let start;
+  function restore() {
+    cancelAnimationFrame(frame);
+    rod.removeAttribute('transform');
+    cord.setAttribute('d', originalCord);
+    hook.setAttribute('d', originalHook);
+    line.style.removeProperty('animation');
+  }
+  const ease = t => t * t * (3 - 2 * t);
+  function cast(now) {
+    if (reduced.matches || document.hidden) { restore(); return; }
+    start ??= now;
+    const t = Math.min((now - start) / 2200, 1);
+    // Pull the rod back, cast forward, then pay out the line from its tip.
+    const angle = t < .25 ? 55 * ease(t / .25)
+      : t < .55 ? 55 - 67 * ease((t - .25) / .30)
+      : -12 * (1 - ease((t - .55) / .45));
+    const radians = angle * Math.PI / 180;
+    const tipX = 111 - 86 * Math.cos(radians) + 47 * Math.sin(radians);
+    const tipY = 70 - 86 * Math.sin(radians) - 47 * Math.cos(radians);
+    const release = ease(Math.max(0, Math.min(1, (t - .25) / .75)));
+    const length = 28 + 229 * release;
+    const arc = -48 * Math.sin(Math.PI * release);
+    const endX = tipX + arc;
+    const endY = tipY + length;
+    rod.setAttribute('transform', `rotate(${angle} 111 70)`);
+    cord.setAttribute('d', `M${tipX} ${tipY} Q${tipX - 12 + arc} ${tipY + length * .32} ${endX + 2} ${tipY + length * .61} T${endX} ${endY}`);
+    hook.setAttribute('d', `M${endX} ${endY}v5q0 6 5 3`);
+    if (t < 1) frame = requestAnimationFrame(cast);
+    else restore();
+  }
+  line.style.animation = 'none';
+  frame = requestAnimationFrame(cast);
+  reduced.addEventListener('change', () => { if (reduced.matches) restore(); });
+}
+window.addEventListener('DOMContentLoaded', initializeFishingCast);
