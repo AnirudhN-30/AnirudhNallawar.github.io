@@ -3369,9 +3369,9 @@ h1 em {
 #projects { order: 2; }
 #skills { order: 3; border-top: 1px solid var(--line); }
 #archive { order: 4; }
-#about { order: 5; }
-#main > .education { order: 6; }
-#recognition { order: 7; }
+#main > .education { order: 5; }
+#recognition { order: 6; }
+#about { order: 7; }
 #contact { order: 8; }
 
 /* Full-width portfolio canvas and project gallery. */
@@ -4198,3 +4198,56 @@ html[data-theme="dark"] .scooter-motor { background: #2a465b; }
   border-radius: 0;
   box-shadow: none;
 }
+
+/* Research experience: readable responsibilities and lab reference. */
+.experience-details {
+  max-width: 680px;
+  margin: 1rem 0 1.25rem;
+  padding-left: 1.2rem;
+  color: var(--dim);
+}
+.experience-details li { margin-bottom: .75rem; padding-left: .2rem; }
+.experience-lab-link { color: var(--blue); text-decoration: underline; text-underline-offset: .25em; }
+
+/* Experience uses dates and role details without decorative visuals. */
+#work .work-item {
+  grid-template-columns: .65fr 2.45fr;
+}
+@media (max-width: 560px) {
+  #work .work-item { grid-template-columns: 1fr; }
+}
+
+/* Group part-time university roles without repeating institution headings. */
+.academic-role { margin-top: 1.5rem; max-width: 680px; }
+.academic-role h5 { margin: 0; font-size: 1rem; font-weight: 600; }
+.academic-dates { display: block; margin-top: .25rem; font: .7rem var(--mono); color: var(--muted); }
+.work-copy .academic-role p { margin-top: .5rem; }
+
+.academic-details { max-width: 680px; }
+.academic-details summary {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  width: fit-content;
+  cursor: pointer;
+  color: var(--dim);
+  list-style: none;
+}
+.academic-details summary::-webkit-details-marker { display: none; }
+.academic-details summary:hover { color: var(--bone); }
+.academic-details summary:focus-visible { outline: 2px solid var(--ember); outline-offset: 5px; }
+.academic-details summary span { transition: transform .2s ease; }
+.academic-details[open] summary span { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) {
+  .academic-details summary span { transition: none; }
+}
+
+.archive-title-row { display:flex; align-items:baseline; justify-content:space-between; gap:1.5rem; }
+.archive-title-row h2 { margin-bottom:0; }
+.all-projects-inline { flex-shrink:0; font-size:.85rem; font-weight:400; color:var(--dim); text-decoration:none; white-space:nowrap; }
+.all-projects-inline:hover { color:var(--bone); text-decoration:underline; text-underline-offset:.25em; }
+.all-projects-inline:focus-visible { outline:2px solid var(--ember); outline-offset:5px; }
+@media(max-width:600px) { .archive-title-row { flex-wrap:wrap; gap:.75rem; } }
+
+/* Role headings no longer include numbered labels. */
+.role-project-heading { grid-template-columns: minmax(0, 1fr); }

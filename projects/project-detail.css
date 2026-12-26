@@ -328,3 +328,15 @@ html[data-theme="dark"] .outcome-metrics {
 }
 
 html[data-theme="dark"] .architecture-media img { background: #d9ddd7; }
+
+/* Consistent previous/next navigation on every project page. */
+.project-pagination { display:grid; grid-template-columns:1fr 1fr; gap:2rem; border-top:1px solid var(--line); padding:2rem 0 3rem; }
+.project-pagination a { text-decoration:none; display:flex; flex-direction:column; gap:.6rem; }
+.project-pagination a:last-child { text-align:right; }
+.project-pagination span { color:var(--dim); font-size:.85rem; }
+.project-pagination strong { font-size:1.1rem; }
+.project-pagination a:hover strong { color:var(--blue); }
+.project-pagination a:focus-visible { outline:2px solid var(--blue); outline-offset:6px; }
+@media(max-width:600px) { .project-pagination { grid-template-columns:1fr; } .project-pagination a:last-child { text-align:left; } }
+
+.project-closing-actions { margin: 2rem 0; }

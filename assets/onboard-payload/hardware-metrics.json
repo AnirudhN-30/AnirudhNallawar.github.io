@@ -1,0 +1,71 @@
+{
+  "window_trajectory_s": [
+    5,
+    15
+  ],
+  "duration_s": 10,
+  "method": "100 Hz grid, header timestamps, linear interpolation, half-open [5,15) cycle. 3D vector RMSE. No error-offset removal or response-lag fitting. Velocity uses filtered mocap estimate.",
+  "limitation": "One recorded cycle per controller, not a multi-trial significance test. Reference matched; plant/config equivalence not established.",
+  "trials": {
+    "RL": {
+      "position_rmse_m": 0.046810330769388224,
+      "velocity_rmse_m_s": 0.06611714185662664,
+      "mean_distance_error_m": 0.04300566838537629,
+      "p95_distance_error_m": 0.07196619255128012,
+      "max_distance_error_m": 0.07547335068179743,
+      "axis_position_rmse_m": [
+        0.03330312830633498,
+        0.028897864241985594,
+        0.015716938442428753
+      ],
+      "axis_velocity_rmse_m_s": [
+        0.05003410163359378,
+        0.036591031528409576,
+        0.02300351131230699
+      ],
+      "mean_position_bias_m": [
+        0.022792257630202897,
+        0.019780173594897508,
+        -0.013282794560864165
+      ],
+      "native_timestamp_position_rmse_m": 0.046813650867602655,
+      "bag_timestamp_position_rmse_m": 0.046952315368758386,
+      "max_data_gap_s": {
+        "reference": 0.012254714965820312,
+        "payload": 0.007071971893310547
+      },
+      "samples": 1000,
+      "peak_reference_speed_m_s": 1.404962690387463
+    },
+    "NMPC": {
+      "position_rmse_m": 0.06144616067976323,
+      "velocity_rmse_m_s": 0.07000418521822299,
+      "mean_distance_error_m": 0.05976574944012677,
+      "p95_distance_error_m": 0.08556194952150711,
+      "max_distance_error_m": 0.09018358337252232,
+      "axis_position_rmse_m": [
+        0.04231521496264428,
+        0.02037688395124325,
+        0.039621154013809994
+      ],
+      "axis_velocity_rmse_m_s": [
+        0.04397217642806696,
+        0.051667012669723324,
+        0.017249737680117824
+      ],
+      "mean_position_bias_m": [
+        -0.03606575264942838,
+        0.007597120981866611,
+        -0.03923686072517155
+      ],
+      "native_timestamp_position_rmse_m": 0.06144514936414463,
+      "bag_timestamp_position_rmse_m": 0.06145814075828298,
+      "max_data_gap_s": {
+        "reference": 0.0293428897857666,
+        "payload": 0.006380319595336914
+      },
+      "samples": 1000,
+      "peak_reference_speed_m_s": 1.4049650178846491
+    }
+  }
+}

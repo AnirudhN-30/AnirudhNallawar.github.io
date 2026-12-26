@@ -1,0 +1,430 @@
+{
+  "description": "Saved December 2, 2026 no-tension, acceleration-history policy evaluation; model_1199, 5 rad/s command limit. Simulation only.",
+  "checkpoint_sha256": "bf20edabd267ae4452fddc153bacdc417bf2af32e0e983046dcd578f1640a9e8",
+  "suite": "stress",
+  "trajectory_profile": "stage2",
+  "cases": [
+    "circle_slow",
+    "circle_nominal",
+    "circle_max_safe",
+    "lissajous_planar",
+    "lissajous_3d",
+    "lissajous_high_curvature"
+  ],
+  "reset_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "episode_duration_s": 30,
+  "thresholds": {
+    "cable_angle_max_deg": 35.0,
+    "command_saturation_fraction": 0.01,
+    "complete_trajectory_success_fraction": 0.95,
+    "payload_position_max_m": 0.75,
+    "payload_position_rmse_m": 0.25,
+    "payload_velocity_rmse_m_s": 0.5
+  },
+  "summary": {
+    "episodes": 30,
+    "completed": 30,
+    "passed": 20,
+    "mean_episode_position_rmse_m": 0.08443471951848551,
+    "worst_episode_position_rmse_m": 0.3052213645517715,
+    "mean_episode_velocity_rmse_m_s": 0.257911826686469
+  },
+  "episodes": [
+    {
+      "case_id": "circle_slow/seed_0",
+      "completed_trajectory": true,
+      "passed": true,
+      "payload_position_rmse_m": 0.02442617648022602,
+      "payload_velocity_rmse_m_s": 0.06465527273641035,
+      "cable_angle_max_deg": 10.010740181562767,
+      "failed_gates": [],
+      "termination_causes": [
+        "time_out"
+      ]
+    },
+    {
+      "case_id": "circle_nominal/seed_0",
+      "completed_trajectory": true,
+      "passed": true,
+      "payload_position_rmse_m": 0.03028684316416505,
+      "payload_velocity_rmse_m_s": 0.07880372282032347,
+      "cable_angle_max_deg": 29.44136990789447,
+      "failed_gates": [],
+      "termination_causes": [
+        "time_out"
+      ]
+    },
+    {
+      "case_id": "circle_max_safe/seed_0",
+      "completed_trajectory": true,
+      "passed": false,
+      "payload_position_rmse_m": 0.07273449689304734,
+      "payload_velocity_rmse_m_s": 0.1560940082690569,
+      "cable_angle_max_deg": 46.4465636014615,
+      "failed_gates": [
+        "cable_angle_max"
+      ],
+      "termination_causes": [
+        "time_out"
+      ]
+    },
+    {
+      "case_id": "lissajous_planar/seed_0",
+      "completed_trajectory": true,
+      "passed": true,
+      "payload_position_rmse_m": 0.03211939094957787,
+      "payload_velocity_rmse_m_s": 0.09015717398522051,
+      "cable_angle_max_deg": 24.680378009200616,
+      "failed_gates": [],
+      "termination_causes": [
+        "time_out"
+      ]
+    },
+    {
+      "case_id": "lissajous_3d/seed_0",
+      "completed_trajectory": true,
+      "passed": true,
+      "payload_position_rmse_m": 0.044975073436232325,
+      "payload_velocity_rmse_m_s": 0.11655775442708036,
+      "cable_angle_max_deg": 30.88657987966122,
+      "failed_gates": [],
+      "termination_causes": [
+        "time_out"
+      ]
+    },
+    {
+      "case_id": "lissajous_high_curvature/seed_0",
+      "completed_trajectory": true,
+      "passed": false,
+      "payload_position_rmse_m": 0.3014618936517692,
+      "payload_velocity_rmse_m_s": 1.0434580873833095,
+      "cable_angle_max_deg": 53.768167806783744,
+      "failed_gates": [
+        "payload_position_rmse",
+        "payload_velocity_rmse",
+        "cable_angle_max"
+      ],
+      "termination_causes": [
+        "time_out"
+      ]
+    },
+    {
+      "case_id": "circle_slow/seed_1",
+      "completed_trajectory": true,
+      "passed": true,
+      "payload_position_rmse_m": 0.027709761977917257,
+      "payload_velocity_rmse_m_s": 0.07045084768549076,
+      "cable_angle_max_deg": 11.765340647258173,
+      "failed_gates": [],
+      "termination_causes": [
+        "time_out"
+      ]
+    },
+    {
+      "case_id": "circle_nominal/seed_1",
+      "completed_trajectory": true,
+      "passed": true,
+      "payload_position_rmse_m": 0.032108044181993846,
+      "payload_velocity_rmse_m_s": 0.08437220917626609,
+      "cable_angle_max_deg": 30.205633925073045,
+      "failed_gates": [],
+      "termination_causes": [
+        "time_out"
+      ]
+    },
+    {
+      "case_id": "circle_max_safe/seed_1",
+      "completed_trajectory": true,
+      "passed": false,
+      "payload_position_rmse_m": 0.072208002966771,
+      "payload_velocity_rmse_m_s": 0.15923538297614606,
+      "cable_angle_max_deg": 44.57815852381534,
+      "failed_gates": [
+        "cable_angle_max"
+      ],
+      "termination_causes": [
+        "time_out"
+      ]
+    },
+    {
+      "case_id": "lissajous_planar/seed_1",
+      "completed_trajectory": true,
+      "passed": true,
+      "payload_position_rmse_m": 0.0309217129725398,
+      "payload_velocity_rmse_m_s": 0.07902039188514623,
+      "cable_angle_max_deg": 21.902097819007672,
+      "failed_gates": [],
+      "termination_causes": [
+        "time_out"
+      ]
+    },
+    {
+      "case_id": "lissajous_3d/seed_1",
+      "completed_trajectory": true,
+      "passed": true,
+      "payload_position_rmse_m": 0.04413024568031357,
+      "payload_velocity_rmse_m_s": 0.12119075163344728,
+      "cable_angle_max_deg": 32.42833799044069,
+      "failed_gates": [],
+      "termination_causes": [
+        "time_out"
+      ]
+    },
+    {
+      "case_id": "lissajous_high_curvature/seed_1",
+      "completed_trajectory": true,
+      "passed": false,
+      "payload_position_rmse_m": 0.3052213645517715,
+      "payload_velocity_rmse_m_s": 1.0556387174662003,
+      "cable_angle_max_deg": 55.991606117487166,
+      "failed_gates": [
+        "payload_position_rmse",
+        "payload_velocity_rmse",
+        "cable_angle_max"
+      ],
+      "termination_causes": [
+        "time_out"
+      ]
+    },
+    {
+      "case_id": "circle_slow/seed_2",
+      "completed_trajectory": true,
+      "passed": true,
+      "payload_position_rmse_m": 0.02698018296253488,
+      "payload_velocity_rmse_m_s": 0.06926433094071636,
+      "cable_angle_max_deg": 9.288846389126718,
+      "failed_gates": [],
+      "termination_causes": [
+        "time_out"
+      ]
+    },
+    {
+      "case_id": "circle_nominal/seed_2",
+      "completed_trajectory": true,
+      "passed": true,
+      "payload_position_rmse_m": 0.032698240977345264,
+      "payload_velocity_rmse_m_s": 0.10351537362997167,
+      "cable_angle_max_deg": 31.00540468065193,
+      "failed_gates": [],
+      "termination_causes": [
+        "time_out"
+      ]
+    },
+    {
+      "case_id": "circle_max_safe/seed_2",
+      "completed_trajectory": true,
+      "passed": false,
+      "payload_position_rmse_m": 0.0819388418200934,
+      "payload_velocity_rmse_m_s": 0.17354976842348085,
+      "cable_angle_max_deg": 45.968327416155546,
+      "failed_gates": [
+        "cable_angle_max"
+      ],
+      "termination_causes": [
+        "time_out"
+      ]
+    },
+    {
+      "case_id": "lissajous_planar/seed_2",
+      "completed_trajectory": true,
+      "passed": true,
+      "payload_position_rmse_m": 0.037994834885575215,
+      "payload_velocity_rmse_m_s": 0.10168478057702106,
+      "cable_angle_max_deg": 25.03015199659697,
+      "failed_gates": [],
+      "termination_causes": [
+        "time_out"
+      ]
+    },
+    {
+      "case_id": "lissajous_3d/seed_2",
+      "completed_trajectory": true,
+      "passed": true,
+      "payload_position_rmse_m": 0.04536254533881982,
+      "payload_velocity_rmse_m_s": 0.12313184262808131,
+      "cable_angle_max_deg": 30.71906949026666,
+      "failed_gates": [],
+      "termination_causes": [
+        "time_out"
+      ]
+    },
+    {
+      "case_id": "lissajous_high_curvature/seed_2",
+      "completed_trajectory": true,
+      "passed": false,
+      "payload_position_rmse_m": 0.29565490857185317,
+      "payload_velocity_rmse_m_s": 1.0274745185297276,
+      "cable_angle_max_deg": 54.38538126622653,
+      "failed_gates": [
+        "payload_position_rmse",
+        "payload_velocity_rmse",
+        "cable_angle_max"
+      ],
+      "termination_causes": [
+        "time_out"
+      ]
+    },
+    {
+      "case_id": "circle_slow/seed_3",
+      "completed_trajectory": true,
+      "passed": true,
+      "payload_position_rmse_m": 0.022710869985691114,
+      "payload_velocity_rmse_m_s": 0.051954900034433045,
+      "cable_angle_max_deg": 8.900200087616529,
+      "failed_gates": [],
+      "termination_causes": [
+        "time_out"
+      ]
+    },
+    {
+      "case_id": "circle_nominal/seed_3",
+      "completed_trajectory": true,
+      "passed": true,
+      "payload_position_rmse_m": 0.03462864059748565,
+      "payload_velocity_rmse_m_s": 0.09177137760453216,
+      "cable_angle_max_deg": 31.36559129143797,
+      "failed_gates": [],
+      "termination_causes": [
+        "time_out"
+      ]
+    },
+    {
+      "case_id": "circle_max_safe/seed_3",
+      "completed_trajectory": true,
+      "passed": false,
+      "payload_position_rmse_m": 0.06982496133735636,
+      "payload_velocity_rmse_m_s": 0.14740898562028865,
+      "cable_angle_max_deg": 44.725752081590144,
+      "failed_gates": [
+        "cable_angle_max"
+      ],
+      "termination_causes": [
+        "time_out"
+      ]
+    },
+    {
+      "case_id": "lissajous_planar/seed_3",
+      "completed_trajectory": true,
+      "passed": true,
+      "payload_position_rmse_m": 0.03717898857210973,
+      "payload_velocity_rmse_m_s": 0.09837752934151357,
+      "cable_angle_max_deg": 23.630055424298153,
+      "failed_gates": [],
+      "termination_causes": [
+        "time_out"
+      ]
+    },
+    {
+      "case_id": "lissajous_3d/seed_3",
+      "completed_trajectory": true,
+      "passed": true,
+      "payload_position_rmse_m": 0.041490568471026786,
+      "payload_velocity_rmse_m_s": 0.10832535413756447,
+      "cable_angle_max_deg": 30.404324128028716,
+      "failed_gates": [],
+      "termination_causes": [
+        "time_out"
+      ]
+    },
+    {
+      "case_id": "lissajous_high_curvature/seed_3",
+      "completed_trajectory": true,
+      "passed": false,
+      "payload_position_rmse_m": 0.2929917226405927,
+      "payload_velocity_rmse_m_s": 1.0117080583508475,
+      "cable_angle_max_deg": 52.624800969912776,
+      "failed_gates": [
+        "payload_position_rmse",
+        "payload_velocity_rmse",
+        "cable_angle_max"
+      ],
+      "termination_causes": [
+        "time_out"
+      ]
+    },
+    {
+      "case_id": "circle_slow/seed_4",
+      "completed_trajectory": true,
+      "passed": true,
+      "payload_position_rmse_m": 0.027702192959475125,
+      "payload_velocity_rmse_m_s": 0.07357199282929079,
+      "cable_angle_max_deg": 9.75312252154281,
+      "failed_gates": [],
+      "termination_causes": [
+        "time_out"
+      ]
+    },
+    {
+      "case_id": "circle_nominal/seed_4",
+      "completed_trajectory": true,
+      "passed": true,
+      "payload_position_rmse_m": 0.03232258493752175,
+      "payload_velocity_rmse_m_s": 0.08618158845564117,
+      "cable_angle_max_deg": 27.56548918820173,
+      "failed_gates": [],
+      "termination_causes": [
+        "time_out"
+      ]
+    },
+    {
+      "case_id": "circle_max_safe/seed_4",
+      "completed_trajectory": true,
+      "passed": false,
+      "payload_position_rmse_m": 0.07271864699933442,
+      "payload_velocity_rmse_m_s": 0.1535328485272836,
+      "cable_angle_max_deg": 44.24832527370084,
+      "failed_gates": [
+        "cable_angle_max"
+      ],
+      "termination_causes": [
+        "time_out"
+      ]
+    },
+    {
+      "case_id": "lissajous_planar/seed_4",
+      "completed_trajectory": true,
+      "passed": true,
+      "payload_position_rmse_m": 0.025788796013146435,
+      "payload_velocity_rmse_m_s": 0.0625604002449435,
+      "cable_angle_max_deg": 22.953113668110895,
+      "failed_gates": [],
+      "termination_causes": [
+        "time_out"
+      ]
+    },
+    {
+      "case_id": "lissajous_3d/seed_4",
+      "completed_trajectory": true,
+      "passed": true,
+      "payload_position_rmse_m": 0.040541343125880355,
+      "payload_velocity_rmse_m_s": 0.10243183970295741,
+      "cable_angle_max_deg": 30.99315132128093,
+      "failed_gates": [],
+      "termination_causes": [
+        "time_out"
+      ]
+    },
+    {
+      "case_id": "lissajous_high_curvature/seed_4",
+      "completed_trajectory": true,
+      "passed": false,
+      "payload_position_rmse_m": 0.29620970845239847,
+      "payload_velocity_rmse_m_s": 1.0312749905716783,
+      "cable_angle_max_deg": 53.16025364989593,
+      "failed_gates": [
+        "payload_position_rmse",
+        "payload_velocity_rmse",
+        "cable_angle_max"
+      ],
+      "termination_causes": [
+        "time_out"
+      ]
+    }
+  ]
+}

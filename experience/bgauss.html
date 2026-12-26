@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Anirudh Nallawar’s embedded firmware work at BGAUSS: vehicle state logic, Hill Hold, BLE updates, and hardware validation.">
+<title>BGAUSS Experience · Anirudh Nallawar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script src="../theme.js?v=20261007-3"></script>
+<link rel="stylesheet" href="../projects/project-detail.css?v=20261007-4">
+<link rel="stylesheet" href="experience.css?v=20261226-standard">
+<link rel="stylesheet" href="../secondary-theme.css?v=20261226-plain"><script defer src="../secondary-theme.js?v=20261226-grid"></script></head>
+<body class="portfolio-page">
+<nav class="shell detail-nav" aria-label="Experience navigation"><a href="../index.html?v=20261225-4">Anirudh <span class="brand-accent">Nallawar</span></a><a href="../index.html?v=20261225-4#work">Back to experience</a></nav>
+<main class="shell">
+<header class="detail-hero">
+<p class="eyebrow">BGAUSS Auto Pvt. Ltd. · Electric two-wheelers</p>
+<h1>Embedded Software Engineer</h1>
+<p class="dek">I developed firmware for an integrated vehicle control unit and instrument cluster, working from hardware integration through vehicle testing and production support.</p>
+<div class="meta"><div><span>Dates</span><p>January 2023 — June 2025</p></div><div><span>Location</span><p>India</p></div><div><span>Focus</span><p>STM32 · C · FreeRTOS · MATLAB/Simulink · Stateflow · CAN · BLE · UART</p></div></div>
+<div class="hero-actions"><a class="resource-button" href="#role">My role</a><a class="resource-button" href="#validation">Validation</a></div></header>
+<section class="case-section" id="role"><p class="section-label">My role</p><div class="case-section-copy"><h2>Vehicle behavior, communication, and firmware updates.</h2><p>I worked within the team developing the vehicle controller and instrument cluster. My responsibilities included Drive–Charging state transitions, Hill Hold request logic, accelerometer processing, CAN integration, and the BLE OTA bootloader.</p><p>The vehicle controller decided which operating modes and features to request. The motor-controller team owned the internal motor-control behavior. Keeping that boundary clear was important when integrating features and investigating faults across the two systems.</p></div></section>
+<section class="case-section" id="validation"><p class="section-label">Validation &amp; production</p><div class="case-section-copy"><h2>From bench inputs to vehicle behavior.</h2><ol class="numbered-process"><li><h3>Bench testing</h3><p>Emulated CAN inputs to exercise vehicle-state logic and check the messages sent to the motor controller.</p></li><li><h3>Stationary vehicle integration</h3><p>Checked the hardware interfaces and state responses on a stationary vehicle using controlled sensor inputs.</p></li><li><h3>Low-speed vehicle tests</h3><p>Worked with test riders and reviewed telemetry to investigate unexpected behavior and refine feature conditions.</p></li><li><h3>Test-team and production feedback</h3><p>Investigated issues reported during firmware updates and vehicle use, connecting the observed behavior back to the firmware and hardware interfaces.</p></li></ol><p>This work taught me to look beyond whether the code executes correctly: input timing, sensor behavior, state transitions, and recovery paths all affect what a rider experiences.</p></div></section>
+<footer class="lab-links"><a href="../index.html#work">Back to experience</a><a href="../cv.html">View CV ↗</a><a href="../index.html#contact">Get in touch ↗</a></footer>
+</main></body></html>

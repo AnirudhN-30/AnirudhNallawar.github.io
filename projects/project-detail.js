@@ -19,7 +19,7 @@ Object.assign(projects, {
   "payload-control": {
     "index": "08",
     "type": "Robotics · Research & Projects",
-    "title": "Cable-Suspended Payload Control",
+    "title": "FLARE Cable-Suspended Payload Control",
     "dek": "GPU-accelerated learning for quadrotors carrying suspended loads.",
     "year": null,
     "role": "Research & development",
@@ -86,55 +86,70 @@ Object.assign(projects, {
   },
   "einsteinvision": {
     "index": "12",
-    "type": "Robotics · Research & Projects",
+    "type": "Perception · Scene understanding",
     "title": "EinsteinVision",
-    "dek": "Multi-camera perception for autonomous-driving scene understanding.",
+    "dek": "Turning four synchronized driving-camera views into a shared 3D scene with tracked vehicles, lanes, pedestrians, and road signals.",
     "year": null,
-    "role": "Research & development",
-    "stack": "YOLO · UniDepth · DINOv2",
-    "challenge": "Fuse synchronized front, rear, left, and right views into a unified 3D ego-vehicle frame.",
-    "story": [
-      "Combined object detection, metric depth, tracking, and lane segmentation.",
-      "Estimated object motion with optical flow and epipolar geometry, then predicted time to collision.",
-      "Trained a DINOv2 vehicle classifier on approximately 20.8K VLM-labeled crops."
+    "role": "Blender visualization · Initial YOLO training",
+    "stack": "Blender · Python · PyTorch · YOLO · UniDepth · DINOv2",
+    "challenge": "The challenge was connecting detections across cameras and time. Each camera produced its own depth estimates and tracks; the pipeline transformed them into the vehicle frame for scene visualization and motion analysis.",
+    "headings": [
+        "From camera images to a 3D scene",
+        "Keeping classifications stable",
+        "Replacing repeated VLM calls"
     ],
-    "outcome": "Vehicle classification reached 88.9% accuracy with 3–6 ms GPU inference.",
+    "story": [
+        "Combined YOLO detections, UniDepth metric depth, and BoT-SORT tracking for each camera. Camera calibration mapped detections into a common vehicle frame, while lane segmentation and object attributes fed the scene visualization.",
+        "Used optical flow and epipolar geometry to distinguish independent object motion from camera motion. Temporal voting and cached classifications reduced label flicker and repeated inference. Short or unstable tracks remained a limitation for motion and collision-risk estimates.",
+        "Trained a linear classifier on frozen DINOv2 features using approximately 20,800 vehicle crops from three driving sequences, labeled with Qwen2.5-VL. Low-confidence predictions fell back to the larger vision-language model."
+    ],
+    "outcome": "The report records 88.9% vehicle-subclass accuracy across five classes and 3–6 ms GPU inference per crop. These are classifier-level results, not end-to-end perception accuracy or pipeline latency. The project includes visualizations for 13 driving sequences; the report does not specify the classifier evaluation split.",
     "next": "visual-inertial-odometry"
-  },
+},
   "visual-inertial-odometry": {
     "index": "13",
-    "type": "Robotics · Research & Projects",
+    "type": "Perception · State estimation",
     "title": "Classical & Learned Visual-Inertial Odometry",
-    "dek": "Estimating motion by combining camera observations and inertial measurements.",
+    "dek": "Estimating a camera’s motion from images and inertial measurements, then studying when learned sensor fusion helps—and when it fails.",
     "year": null,
-    "role": "Research & development",
-    "stack": "Stereo MSCKF · EKF · Deep VIO",
-    "challenge": "Study geometric estimation and learned pose refinement, including domain-shift failure modes.",
-    "story": [
-      "Implemented error-state IMU propagation, RK4 integration, camera augmentation, and EKF updates.",
-      "Designed CNN and BiLSTM fusion with residual SE(3) pose refinement.",
-      "Used controlled ablations to diagnose motion-scale and pose-learning failures."
+    "role": "Team project · Estimation and learning",
+    "stack": "Python · Stereo MSCKF · PyTorch · CNN · BiLSTM",
+    "challenge": "The project explored two approaches to motion estimation: a classical stereo MSCKF on recorded EuRoC flights, and learned vision-only, IMU-only, and fused models on controlled synthetic trajectories. The two stages used different datasets and are not a direct performance comparison.",
+    "headings": [
+        "Classical estimation on flight recordings",
+        "Learned fusion on synthetic trajectories",
+        "Diagnosing failure instead of only tuning"
     ],
-    "outcome": "Stereo MSCKF achieved approximately 0.07–0.21 m ATE across five EuRoC Machine Hall sequences.",
+    "story": [
+        "The classical stage used a Python stereo MSCKF based on supplied starter code. IMU propagation predicts motion between camera frames, while tracked stereo features constrain the estimate through Kalman-filter updates. Evaluation used the five EuRoC Machine Hall sequences.",
+        "The learned stage used a VGG-8 vision branch, a bidirectional LSTM for IMU sequences, and a bounded residual refiner for fusion. Blender provided images and ground-truth motion, paired with synthetic IMU measurements. Vision-only, IMU-only, and fused trajectories were evaluated separately.",
+        "Experiments varied training speeds, pose prediction, and synthetic IMU generation. The report traced problems to motion-scale generalization and inconsistent synthetic inertial signals. Fusion helped on some trajectories but could also inherit errors from either branch."
+    ],
+    "outcome": "The report gives approximately 0.07–0.21 m absolute trajectory error (ATE) for classical stereo MSCKF across five EuRoC Machine Hall sequences. The learned fused model reached 0.16 m ATE on one 30-second synthetic ellipse trajectory; this is an individual result, not an average or evidence of real-world deployment.",
     "next": "reconstruction"
-  },
+},
   "reconstruction": {
     "index": "14",
-    "type": "Robotics · Research & Projects",
+    "type": "Perception · 3D reconstruction",
     "title": "Structure-from-Motion & NeRF",
-    "dek": "Classical geometry and neural rendering for 3D scene reconstruction.",
+    "dek": "Recovering camera poses and sparse geometry from images, then exploring neural rendering to synthesize new views.",
     "year": null,
-    "role": "Research & development",
-    "stack": "RANSAC · Bundle Adjustment · NeRF",
-    "challenge": "Recover camera poses and scene structure from multiple images.",
-    "story": [
-      "Implemented incremental SfM with robust matching, pose estimation, and triangulation.",
-      "Registered all five views and reconstructed 917 sparse points; post-bundle-adjustment mean reprojection errors were approximately 1.23–2.29 px.",
-      "Implemented coarse-to-fine volumetric rendering with hierarchical sampling."
+    "role": "NeRF training on custom vehicle images",
+    "stack": "Python · RANSAC · PnP · Bundle adjustment · NeRF",
+    "challenge": "This project explored two ways to represent a scene. Structure-from-Motion estimates cameras and a sparse point cloud from image correspondences. NeRF learns a continuous scene representation for rendering images from new viewpoints.",
+    "headings": [
+        "Initialize geometry from two views",
+        "Add cameras and refine the reconstruction",
+        "Render new views with NeRF"
     ],
-    "outcome": "NeRF evaluation across 200 Lego views achieved 24.46 dB mean PSNR and 0.857 mean SSIM.",
+    "story": [
+        "Filtered supplied SIFT correspondences with RANSAC, estimated the fundamental and essential matrices, and selected a camera pose using positive-depth checks. Linear and nonlinear triangulation recovered the initial 3D points.",
+        "Registered additional views using PnP with RANSAC and nonlinear pose refinement. A visibility matrix connected observations to points, allowing bundle adjustment to jointly refine the camera poses and sparse scene structure.",
+        "The neural-rendering stage trained a NeRF model from posed images and produced images along a new camera path. The animation below demonstrates the rendered scene; it is separate from the SfM reconstruction and its geometric evaluation."
+    ],
+    "outcome": "The SfM report records all five registered views and 917 sparse 3D points. After bundle adjustment, per-camera mean reprojection errors ranged from 1.23 to 2.29 pixels. Some tracks retained large errors, particularly in the fifth camera; the means do not describe every reconstructed point.",
     "next": "payload-control"
-  }
+}
 });
 
 const id = document.body.dataset.project;
@@ -162,8 +177,4 @@ if (project) {
   const stepHeadings = project.headings || ['Understand the system','Build the pipeline','Validate in context'];
   document.querySelector('#project-steps').innerHTML = project.story.map((text, index) => `<div class="step"><span>0${index + 1}</span><div><h3>${stepHeadings[index]}</h3><p>${text}</p></div></div>`).join('');
   if (project.links) document.querySelector('#external-links').innerHTML = project.links.map(([label,url]) => `<a href="${url}" target="_blank" rel="noreferrer">${label} ↗</a>`).join('');
-  const next = projects[project.next];
-  const nextLink = document.querySelector('#next-project');
-  nextLink.href = `${project.next}.html`;
-  nextLink.querySelector('strong').textContent = next.title;
 }

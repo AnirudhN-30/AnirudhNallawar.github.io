@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Anirudh Nallawar’s research and engineering work at WPI’s Aerial Controls & Perception Lab: quadrotor control, shared flight platforms, documentation, and student training.">
+<title>ACP Lab Experience · Anirudh Nallawar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script src="../theme.js?v=20261007-3"></script>
+<link rel="stylesheet" href="../projects/project-detail.css?v=20261007-4">
+<link rel="stylesheet" href="experience.css?v=20261226-standard">
+<link rel="stylesheet" href="../secondary-theme.css?v=20261226-plain"><script defer src="../secondary-theme.js?v=20261226-grid"></script></head>
+<body class="portfolio-page">
+<nav class="shell detail-nav" aria-label="Experience navigation"><a href="../index.html?v=20261225-4">Anirudh <span class="brand-accent">Nallawar</span></a><a href="../index.html?v=20261225-4#work">Back to experience</a></nav>
+<main class="shell">
+<header class="detail-hero">
+<p class="eyebrow">Worcester Polytechnic Institute · Aerial Controls &amp; Perception Lab</p>
+<h1>Graduate Researcher &amp; Engineering Lead</h1>
+<p class="dek">I work on autonomous quadrotor flight and the shared hardware, software, and documentation that help the research team run experiments.</p>
+<div class="meta"><div><span>Dates</span><p>January 2026 — Present</p></div><div><span>Location</span><p>Worcester, Massachusetts</p></div><div><span>Focus</span><p>Flight control · Robot learning · Lab engineering</p></div></div>
+<div class="hero-actions"><a class="resource-button" href="#role">My role</a><a class="resource-button" href="#validation">Validation</a></div>
+</header>
+<section class="case-section" id="role"><p class="section-label">My role</p><div class="case-section-copy"><h2>Autonomous flight with a suspended payload.</h2><p>I develop learning-based controllers for quadrotors carrying cable-suspended payloads and work on classical high-level controllers such as NMPC. My low-level control work includes porting and integrating INDI flight control into the lab’s aircraft.</p><h3 id="engineering">Engineering leadership</h3><p>I lead the lab’s engineering workflow so students can integrate their controllers into the existing flight system and follow a consistent process for building and testing aircraft.</p><ul><li><strong>Controller integration:</strong> establish shared software interfaces and integration procedures for the flight platform.</li><li><strong>Flight hardware:</strong> extend the INDI implementation beyond the original Matek H743, with support tested on two additional flight-controller boards as part of the lab’s outdoor-testing hardware transition.</li><li><strong>Research tools:</strong> develop hardware and software with the research team to support experiments and other students’ projects.</li><li><strong>Lab wiki:</strong> write and maintain documentation for drone assembly, software setup, controller integration, and testing procedures.</li><li><strong>Student training:</strong> run sessions on the flight platform and development workflow, helping students set up their work and integrate their controllers.</li></ul></div></section>
+<section class="case-section" id="validation"><p class="section-label">Validation</p><div class="case-section-copy"><h2>Simulation and hardware flight testing.</h2><p>The INDI integration and onboard payload-control project have hardware flight results. The FLARE-based project presents simulation evaluations. The linked project pages document their test conditions, results, and limitations.</p></div></section>
+<section id="projects" aria-labelledby="lab-projects-heading"><p class="section-label">Related projects</p><h2 id="lab-projects-heading">My project work in the lab</h2>
+<div class="lab-projects">
+<article class="lab-project"><img src="../assets/project-previews/indi-flight-closeup-4x.gif" alt="Animated preview of INDI hardware flight testing" loading="lazy"><div><p class="eyebrow">Firmware integration · Flight-tested</p><h3><a href="../projects/indi-flight.html?v=20261225-4">INDI Flight Control &amp; Benchmarking</a></h3><p>Ported INDI to Betaflight 4.5 and connected the Jetson to the flight controller over UART. Integrated and flight-tested wrench and thrust/body-rate command modes with the lab pipeline.</p><a class="resource-button" href="../projects/indi-flight.html?v=20261225-4">View flight-control project</a></div></article>
+<article class="lab-project"><img src="../assets/project-previews/onboard-payload-control-wide-4x.gif" alt="Animated simulation preview of onboard payload trajectory control" loading="lazy"><div><p class="eyebrow">Reinforcement learning · Hardware tested</p><h3><a href="../projects/onboard-payload-control.html?v=20261225-4">Onboard RL Cable-Suspended Payload Control</a></h3><p>Investigate continuous payload-trajectory tracking using vehicle motion history and future references, without direct payload-state or tension measurements in the final actor.</p><a class="resource-button" href="../projects/onboard-payload-control.html?v=20261225-4">View onboard-control project</a></div></article>
+<article class="lab-project"><img src="../assets/project-previews/payload-control-closeup-4x.gif" alt="Animated simulation preview of FLARE suspended-payload control" loading="lazy"><div><p class="eyebrow">Reinforcement learning · Simulation evaluated</p><h3><a href="../projects/payload-control.html?v=20261225-4">FLARE Cable-Suspended Payload Control</a></h3><p>Built a FLARE-derived implementation in MJLab, configured cable constraints, tested the low-level controller, and retuned rewards for the lab’s vehicle and payload.</p><a class="resource-button" href="../projects/payload-control.html?v=20261225-4">View FLARE-based project</a></div></article>
+</div></section>
+<footer class="lab-links"><a href="../index.html#work">Back to experience</a><a href="../cv.html">View CV ↗</a><a href="../index.html#contact">Get in touch ↗</a><a href="https://acp-lab.github.io/acplab-web/" target="_blank" rel="noopener noreferrer">ACP Lab website ↗</a></footer>
+</main></body></html>

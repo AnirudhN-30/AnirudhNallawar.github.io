@@ -1,0 +1,317 @@
+/* Homepage refinement; project pages retain their own presentation. */
+html body.minimal-home {
+  --ink: #f8f7f4; --surface: #f8f7f4; --surface-2: #eeede9;
+  --bone: #252a29; --dim: #5b615f; --muted: #646b68;
+  --line: #dddfd9; --ember: #26734e; --blue: #26734e;
+  background: var(--ink); color: var(--bone);
+}
+html[data-theme="dark"] body.minimal-home {
+  --ink: #191c1b; --surface: #191c1b; --surface-2: #252a28;
+  --bone: #eeeee8; --dim: #b0b7b2; --muted: #a3ada6;
+  --line: #353c37; --ember: #75d6a2; --blue: #75d6a2;
+  background: var(--ink);
+}
+html .minimal-home .shell,
+html .minimal-home .section > .shell,
+html .minimal-home .contact > .shell {
+  width: min(1120px, calc(100% - 64px)); max-width: 1120px;
+  margin-inline: auto; padding: 0; border: 0; border-radius: 0;
+  background: none; box-shadow: none;
+}
+html .minimal-home .section, html .minimal-home .contact {
+  padding: 28px 0; background: none; border: 0;
+}
+html .minimal-home .section > .shell { border-top: 1px solid var(--line); padding-top: 28px; }
+html .minimal-home .reveal { opacity: 1; transform: none; transition: none; }
+html .minimal-home .site-header,
+html .minimal-home .site-header:not(.scrolled),
+html .minimal-home .site-header.scrolled {
+  background: var(--ink); border-bottom: 1px solid var(--line); box-shadow: none; backdrop-filter: none;
+}
+html .minimal-home .nav-links a, html .minimal-home .wordmark,
+html .minimal-home .site-header .menu-button { color: var(--bone); }
+html .minimal-home .nav-cta { border: 0; padding-right: 0; }
+html .minimal-home .theme-toggle { background: none; border: 0; }
+html .minimal-home #top.hero {
+  width: min(1120px, calc(100% - 64px)); max-width: 1120px;
+  margin: 68px auto 0; padding: 56px 0 32px; min-height: 0;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, .8fr); gap: 70px;
+  background: none; overflow: visible;
+}
+html .minimal-home #top::before, html .minimal-home .hero-background,
+html .minimal-home .profile-circle::before, html .minimal-home .profile-circle::after,
+html .minimal-home .focus-line { display: none; }
+html .minimal-home #top h1 { font-size: clamp(3rem, 5.4vw, 4.5rem); line-height: 1.06; letter-spacing: -.045em; }
+html .minimal-home #top h1 em { color: var(--ember); }
+html .minimal-home #top .hero-intro { color: var(--dim); font-size: 1.02rem; line-height: 1.8; }
+html .minimal-home .hero-visual { width: 100%; height: auto; min-height: 0; justify-self: end; }
+html .minimal-home .profile-circle {
+  width: 100%; max-width: 310px; aspect-ratio: 4 / 5; margin-left: auto;
+  padding: 0; border: 0; border-radius: 8px; background: none; box-shadow: none; transform: none; animation: none;
+}
+html .minimal-home .profile-circle { overflow: hidden; }
+html .minimal-home .profile-circle img {
+  border-radius: 8px;
+  object-position: 50% 18%;
+  transform: scale(1.28);
+  transform-origin: 35% 20%;
+}
+html .minimal-home .status i { background: var(--ember); box-shadow: none; animation: none; }
+html .minimal-home .status { color: var(--dim); }
+html .minimal-home #top .button.primary { background: var(--bone); color: var(--ink); border: 1px solid var(--bone); backdrop-filter: none; }
+html .minimal-home #top .button.primary:hover { background: var(--dim); }
+html .minimal-home .kicker { color: var(--muted); letter-spacing: .08em; }
+html .minimal-home .kicker > span { display: none; }
+html .minimal-home h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.2; letter-spacing: -.035em; }
+html .minimal-home .section-heading { margin-bottom: 20px; }
+html .minimal-home #work .work-item { grid-template-columns: 240px minmax(0, 1fr); gap: 48px; padding-block: 18px; background: none; }
+html .minimal-home .work-copy { max-width: 750px; }
+html .minimal-home .work-copy h3 { font-size: 1.2rem; }
+html .minimal-home .work-copy h4 { color: var(--dim); }
+html .minimal-home .work-copy p { color: var(--dim); }
+html .minimal-home .project-tile, html .minimal-home .project-tile:hover {
+  border: 0; border-radius: 0; background: none; box-shadow: none; transform: none; overflow: visible;
+}
+html .minimal-home .project-tile-media { border-radius: 6px; aspect-ratio: 16 / 11; }
+html .minimal-home .project-tile-media::after { display: none; }
+html .minimal-home .project-tile-body { position: static; display: block; padding: 20px 0 0; pointer-events: auto; }
+html .minimal-home .project-tile-body > p { color: var(--muted); text-shadow: none; font-size: .65rem; }
+html .minimal-home .project-tile-body h3 { color: var(--bone); text-shadow: none; padding: 0; font-size: 1.35rem; line-height: 1.3; }
+html .minimal-home .project-tile-body > a {
+  position: static; display: inline-flex; width: auto; height: auto; margin-top: 14px; padding: 0;
+  background: none; color: var(--dim); border: 0; border-radius: 0; backdrop-filter: none; font: 400 .85rem var(--body); transform: none;
+}
+html .minimal-home .project-tile-body > a::before { display: none; }
+html .minimal-home .project-tile-body > a span { display: inline; margin-left: 8px; }
+html .minimal-home .essential-skills, html .minimal-home .role-project-group,
+html .minimal-home .project-role-tabs { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; }
+html .minimal-home .skill-cluster { padding: 10px 0; grid-template-columns: 240px 1fr; gap: 48px; border-color: var(--line); align-items: baseline; }
+html .minimal-home .skill-cluster > div { display: block; }
+html .minimal-home .skill-cluster span { display: inline; padding: 0; border: 0; background: none; color: var(--dim); font: 400 .95rem/1.9 var(--body); white-space: normal; }
+html .minimal-home .skill-cluster span::before { content: none; }
+html .minimal-home .skill-cluster span:not(:last-child)::after { content: ' · '; color: var(--muted); white-space: pre; }
+html .minimal-home .archive-title-row { align-items: baseline; }
+html .minimal-home .archive-title-row h2 { max-width: 650px; }
+html .minimal-home .project-role-tabs { display: flex; flex-wrap: wrap; gap: 28px; border-bottom: 1px solid var(--line); margin-bottom: 18px; overflow: visible; }
+html .minimal-home .project-role-tabs button { padding: 12px 0; min-height: 48px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; color: var(--dim); font: 500 .95rem var(--body); transform: none; }
+html .minimal-home .project-role-tabs button.active { background: none; color: var(--bone); border-bottom-color: var(--ember); box-shadow: none; }
+html .minimal-home .role-project-heading h3 { font-size: 1.1rem; }
+html .minimal-home .role-project-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
+html .minimal-home .role-project { display: grid; grid-template-columns: minmax(0, 1fr) 24px; align-items: center; gap: 16px; padding: 14px 0; aspect-ratio: auto; background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; color: var(--bone); transform: none; }
+html .minimal-home .role-project::after, html .minimal-home .role-project img, html .minimal-home .role-project .role-project-mark { display: none; }
+html .minimal-home .role-project > span { position: static; display: block; padding: 0; }
+html .minimal-home .role-project small { display: block; color: var(--muted); text-shadow: none; font-size: .65rem; margin-bottom: 6px; }
+html .minimal-home .role-project strong { display: block; color: var(--bone); text-shadow: none; padding: 0; font-size: 1.05rem; line-height: 1.4; }
+html .minimal-home .role-project > i { position: static; width: auto; height: auto; border: 0; border-radius: 0; background: none; backdrop-filter: none; color: var(--dim); transform: none; }
+html .minimal-home .about-grid { grid-template-columns: 1fr 1fr; gap: 48px; }
+html .minimal-home .about-copy p { margin-top: 0; color: var(--dim); }
+html .minimal-home .contact { padding-block: 36px; }
+html .minimal-home .contact .button { padding: 0 0 8px; margin-top: 20px; border: 0; border-bottom: 1px solid var(--ember); border-radius: 0; background: none; color: var(--bone); font: 400 clamp(.9rem, 2vw, 1.3rem) var(--body); overflow-wrap: anywhere; }
+html .minimal-home .footer { background: none; }
+html .minimal-home a:hover { color: var(--ember); }
+html .minimal-home :focus-visible { outline: 2px solid var(--ember); outline-offset: 5px; }
+@media (max-width: 760px) {
+  html .minimal-home .shell, html .minimal-home .section > .shell, html .minimal-home .contact > .shell, html .minimal-home #top.hero { width: calc(100% - 40px); }
+  html .minimal-home #top.hero { grid-template-columns: 1fr; gap: 32px; padding: 36px 0 24px; min-height: auto; }
+  html .minimal-home .hero-visual { justify-self: start; }
+  html .minimal-home .profile-circle { max-width: 220px; margin-left: 0; aspect-ratio: 1; }
+  html .minimal-home .hero-copy { order: 0; }
+  html .minimal-home .hero-visual { order: 1; }
+  html .minimal-home .section { padding-block: 20px; }
+  html .minimal-home .section > .shell { padding-top: 24px; }
+  html .minimal-home #work .work-item, html .minimal-home .skill-cluster, html .minimal-home .about-grid { grid-template-columns: 1fr; gap: 12px; }
+  html .minimal-home .project-grid { grid-template-columns: 1fr; gap: 40px; }
+  html .minimal-home .role-project-list { grid-template-columns: 1fr; }
+  html .minimal-home .project-role-tabs { gap: 6px 22px; }
+  html .minimal-home .archive-title-row { flex-wrap: wrap; gap: 16px; }
+  html .minimal-home .nav-links { background: var(--ink); }
+  html .minimal-home .contact { padding-block: 28px; }
+}
+/* Override the older section-specific surface colors in both themes. */
+html .minimal-home #main > .section > .shell,
+html .minimal-home #main > .contact > .shell { background: transparent; }
+html .minimal-home #recognition .work-item { grid-template-columns: 240px minmax(0, 1fr); gap: 48px; align-items: start; }
+html .minimal-home .education-row { grid-template-columns: 240px minmax(0, 1fr); gap: 48px; }
+@media (max-width: 760px) {
+  html .minimal-home #recognition .work-item, html .minimal-home .education-row { grid-template-columns: 1fr; gap: 12px; }
+}
+html .minimal-home #skills { border-top: 0; }
+/* A single non-interactive backdrop beneath the page content. */
+html body.minimal-home { isolation: isolate; }
+.minimal-home .particle-flow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+/* Keep separators at section boundaries, not between individual entries. */
+html .minimal-home .work-list,
+html .minimal-home .work-item,
+html .minimal-home .education-row,
+html .minimal-home .skill-cluster,
+html .minimal-home .academic-role,
+html .minimal-home .role-project,
+html .minimal-home .project-role-tabs,
+html .minimal-home .project-role-tabs button,
+html .minimal-home .contact .button { border: 0; }
+html .minimal-home .project-role-tabs button.active {
+  color: var(--ember);
+  font-weight: 700;
+}
+html .minimal-home #contact > .shell {
+  border-top: 1px solid var(--line);
+  padding-top: 28px;
+}
+html .minimal-home .site-header,
+html .minimal-home .site-header:not(.scrolled),
+html .minimal-home .site-header.scrolled { border-bottom: 0; }
+/* Match the cursor to the active green palette. */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .minimal-home .cursor-dot { background: var(--ember); }
+  .minimal-home .cursor-ring { border-color: var(--ember); }
+  .minimal-home .cursor-orbit.is-interactive .cursor-ring {
+    border-color: var(--ember);
+    background: color-mix(in srgb, var(--ember) 10%, transparent);
+  }
+}
+
+
+/* Compact supporting entries without reducing reading size. */
+html .minimal-home #recognition .work-item,
+html .minimal-home .education-row { padding-block: 16px; }
+html .minimal-home .section-heading.compact-heading { margin-bottom: 16px; }
+html .minimal-home .education .kicker { margin-bottom: 16px; }
+html .minimal-home .actions { margin-block: 24px 12px; }
+/* One continuous reading hierarchy, with project browsing grouped together. */
+html .minimal-home #archive { order: 3; padding-top: 0; }
+html .minimal-home #skills { order: 4; }
+html .minimal-home #archive > .shell { border-top: 0; padding-top: 0; }
+html .minimal-home #projects { padding-bottom: 24px; }
+html .minimal-home .section-heading h2,
+html .minimal-home .education h2 { margin: 0; font-size: 1.55rem; letter-spacing: -.025em; }
+html .minimal-home .home-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
+html .minimal-home .discipline-browser > summary {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 0; color: var(--dim); cursor: pointer; list-style: none; font-size: .95rem;
+}
+html .minimal-home .discipline-browser > summary::-webkit-details-marker { display: none; }
+html .minimal-home .discipline-browser[open] > summary { margin-bottom: 20px; color: var(--bone); }
+html .minimal-home .discipline-browser[open] > summary span { transform: rotate(45deg); }
+html .minimal-home .role-project-heading { display: none; }
+html .minimal-home #work .work-item { align-items: start; }
+html .minimal-home .work-meta { padding-top: 4px; }
+html .minimal-home .education h2 { margin-bottom: 20px; }
+html .minimal-home #about .shell { display: block; }
+html .minimal-home #about .section-heading { margin-bottom: 12px; }
+
+html .minimal-home #about .kicker { font: 600 1.55rem var(--body); color: var(--bone); letter-spacing: -.025em; text-transform: none; margin: 0; }
+html .minimal-home #contact h2 { max-width: none; font-size: clamp(1.8rem, 3vw, 2.5rem); }
+html .minimal-home .role-browser-title { font-size: 1.15rem; margin: 12px 0 18px; letter-spacing: -.015em; }
+/* Connected tabs and results: the active tab opens into one outlined panel. */
+html .minimal-home .discipline-browser .project-role-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0 0 0 12px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  position: relative;
+  z-index: 1;
+}
+html .minimal-home .discipline-browser .project-role-tabs button {
+  flex: 0 0 auto;
+  padding: 14px 18px;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: 7px 7px 0 0;
+  min-height: 50px;
+}
+html .minimal-home .discipline-browser .project-role-tabs button.active {
+  border-color: var(--ember);
+  border-bottom-color: var(--ink);
+  background: var(--ink);
+  color: var(--bone);
+}
+html .minimal-home .discipline-browser .role-project-groups {
+  margin-top: -1px;
+  border: 1px solid var(--ember);
+  border-radius: 7px;
+  padding: 14px 26px;
+}
+html .minimal-home .discipline-browser .project-role-tabs button:focus-visible {
+  outline-offset: -5px;
+}
+@media (max-width: 760px) {
+  html .minimal-home .discipline-browser .project-role-tabs { padding-left: 6px; }
+  html .minimal-home .discipline-browser .project-role-tabs button { padding: 12px; font-size: .85rem; }
+  html .minimal-home .discipline-browser .role-project-groups { padding: 12px 18px; }
+}
+/* Make dates, locations, and supporting labels easier to scan. */
+html .minimal-home .work-meta p,
+html .minimal-home .education-row > p,
+html .minimal-home .academic-dates {
+  font-size: .85rem;
+  line-height: 1.65;
+}
+html .minimal-home .project-tile-body > p,
+html .minimal-home .role-project small,
+html .minimal-home .status,
+html .minimal-home .copyright {
+  font-size: .8rem;
+  line-height: 1.6;
+}
+
+/* Fill the onboard preview banner without pillarboxing. */
+html .minimal-home .featured-grid a[href*="onboard-payload-control"].project-tile-media img {
+  object-fit: cover;
+  object-position: center;
+}
+
+html .minimal-home .contact-emails { display:flex; flex-wrap:wrap; gap:0 32px; align-items:baseline; }
+
+html body.minimal-home, html[data-theme="dark"] body.minimal-home { background-image: none; }
+
+/* Consistent resting, visited, and interactive colors for homepage links. */
+html body.minimal-home a,
+html body.minimal-home a:visited {
+  color: var(--bone) !important;
+  transition: color .18s ease, border-color .18s ease;
+}
+html body.minimal-home a:hover,
+html body.minimal-home a:focus-visible {
+  color: var(--ember) !important;
+}
+html body.minimal-home a :is(span, strong, small, i, em, h2, h3, p) {
+  color: inherit !important;
+}
+html body.minimal-home #top a.button.primary,
+html body.minimal-home #top a.button.primary:hover {
+  background: transparent;
+  border: 1px solid currentColor;
+}
+
+/* Publications follow project browsing, ahead of the toolkit. */
+html .minimal-home #publications { order: 4; }
+html .minimal-home #skills { order: 5; }
+html .minimal-home .education { order: 6; }
+html .minimal-home #recognition { order: 7; }
+html .minimal-home #about { order: 8; }
+html .minimal-home #contact { order: 9; }
+html .minimal-home .publication-list { display: grid; gap: 26px; margin-top: 22px; }
+html .minimal-home .publication-entry h3 { font-size: 1.12rem; line-height: 1.5; margin: 6px 0; font-weight: 500; }
+html .minimal-home .publication-entry p { color: var(--dim); font-size: .94rem; line-height: 1.7; margin: 0; }
+html .minimal-home .publication-entry .publication-meta { font: .82rem/1.6 var(--mono); color: var(--muted); }
+html .minimal-home .publication-project { display: inline-block; margin-top: 8px; font-size: .88rem; }
+
+html .minimal-home .project-tile-body > p.project-contribution {
+  margin: 10px 0 0; color: var(--dim); font: 400 .94rem/1.6 var(--body);
+  text-transform: none; letter-spacing: normal;
+}
+
+html .minimal-home .role-project .project-summary {
+ display: block; margin-top: 6px; font: 400 .9rem/1.55 var(--body);
+ letter-spacing: normal; text-transform: none; opacity: .8;
+}

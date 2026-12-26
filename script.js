@@ -24,18 +24,19 @@ function initializePageOrder() {
     document.querySelector('#top'),
     document.querySelector('#work'),
     document.querySelector('#projects'),
-    document.querySelector('#skills'),
     document.querySelector('#archive'),
-    document.querySelector('#about'),
+    document.querySelector('#publications'),
+    document.querySelector('#skills'),
     document.querySelector('#main > .education'),
     document.querySelector('#recognition'),
+    document.querySelector('#about'),
     document.querySelector('#contact'),
   ];
   sections.filter(Boolean).forEach((section) => main.appendChild(section));
 
   if (window.location.hash) {
     const scrollToInitialSection = () => {
-      document.querySelector(window.location.hash)?.scrollIntoView();
+      document.querySelector(window.location.hash === '#all-projects' ? '#archive' : window.location.hash)?.scrollIntoView();
     };
     window.requestAnimationFrame(scrollToInitialSection);
     window.addEventListener('load', scrollToInitialSection, { once: true });
@@ -193,7 +194,7 @@ function initializeCustomCursor() {
   }, { passive: true });
 
   document.addEventListener('pointerover', (event) => {
-    cursor.classList.toggle('is-interactive', Boolean(event.target.closest('a, button, [role="button"]')));
+    cursor.classList.toggle('is-interactive', Boolean(event.target.closest('a, button, summary, [role="button"], [role="tab"]')));
   });
   document.addEventListener('pointerleave', () => cursor.classList.remove('is-visible'));
   document.addEventListener('pointerenter', () => cursor.classList.add('is-visible'));
@@ -244,6 +245,16 @@ function initializeProjectRoles() {
   });
 
   showRole(tabs.find((tab) => tab.classList.contains('active'))?.dataset.projectRole || tabs[0].dataset.projectRole);
+  window.addEventListener('hashchange', () => {
+    if (window.location.hash === '#all-projects') {
+      showRole('all');
+      document.querySelector('#archive').scrollIntoView();
+    }
+  });
+  document.querySelectorAll('a[href="#all-projects"]').forEach(link => link.addEventListener('click', () => {
+    showRole('all');
+    document.querySelector('#archive').scrollIntoView();
+  }));
 }
 
 window.addEventListener('DOMContentLoaded', () => {

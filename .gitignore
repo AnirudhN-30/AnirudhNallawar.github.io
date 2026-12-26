@@ -1,0 +1,13 @@
+# Local logs and editor/OS files
+*.log
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+__pycache__/
+# Personal tools and notes do not belong on the public site
+/interview-prep/
+/scripts/wpi-vpn
+
+# Local cleanup backups (never publish)
+/local-backups/

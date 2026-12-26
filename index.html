@@ -10,10 +10,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261007-27">
-  <script defer src="script.js?v=20261007-10"></script>
-</head>
-<body>
+  <link rel="stylesheet" href="styles.css?v=20261225-8">
+  <link rel="stylesheet" href="home-minimal.css?v=20261226-project-summaries">
+  <script defer src="script.js?v=20261226-publications"></script>
+  <script defer src="project-previews.js?v=20261226-autoplay"></script></head>
+<body class="minimal-home">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <nav class="shell nav" aria-label="Primary navigation">
@@ -22,9 +23,10 @@
       <div class="nav-links" id="nav-links">
         <a href="#work">Work</a>
         <a href="#projects">Projects</a>
+        <a href="#publications">Publications</a>
         <a href="#skills">Skills</a>
         <a href="#about">About</a>
-        <a href="cv.html" target="_blank" rel="noreferrer">CV ↗</a>
+        <a href="cv.html?v=20261225-4" target="_blank" rel="noreferrer">CV ↗</a>
         <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false"><span aria-hidden="true">☾</span></button>
         <a class="nav-cta" href="#contact">Get in touch</a>
       </div>
@@ -35,12 +37,12 @@
     <section class="hero shell" id="top">
       <div class="hero-background" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       <div class="hero-copy reveal">
-        <p class="status"><i></i> Open to robotics and embedded systems roles</p>
+        <p class="status"><i></i> Open to work</p>
         <h1>Building intelligence for <em>robots.</em></h1>
-        <p class="hero-intro">I’m a robotics engineer and WPI graduate student building autonomous flight controllers, reinforcement-learning systems, and production embedded firmware. My work connects robot software to demanding real-world hardware.</p>
+        <p class="hero-intro">I’m a robotics engineer and graduate student at WPI, currently working on autonomous quadrotor flight using reinforcement learning and classical control. My experience spans robotics software, control systems, and embedded firmware. I enjoy building reliable software for real hardware.</p>
         <div class="actions">
           <a class="button primary" href="#projects">See the work <span>→</span></a>
-          <a class="text-button" href="cv.html" target="_blank" rel="noreferrer">CV ↗</a>
+          <a class="text-button" href="cv.html?v=20261225-4" target="_blank" rel="noreferrer">CV ↗</a>
         </div>
         <div class="focus-line" aria-label="Areas of expertise">
           <span>Robotics software &amp; controls</span><span>Robot learning</span><span>Embedded firmware</span><span>Perception</span>
@@ -48,19 +50,28 @@
       </div>
       <div class="hero-visual reveal" aria-label="Portrait of Anirudh Nallawar">
         <div class="profile-circle">
-          <img src="assets/profile.jpeg" alt="Anirudh Nallawar in Boulder, Colorado">
+          <img src="assets/profile-lab.jpeg" alt="Anirudh Nallawar beside a robotic arm in the lab">
         </div>
       </div>
     </section>
 
+    <section class="section" id="publications"><div class="shell">
+      <h2>Publications &amp; Preprints</h2>
+      <div class="publication-list">
+        <article class="publication-entry"><p class="publication-meta">2026 · arXiv preprint</p><h3><a href="https://arxiv.org/abs/2612.32671" target="_blank" rel="noopener">TI-MPC: Tension-Implicit Model Predictive Control for Agile Aerial Transportation Across Slack-Taut Transitions ↗</a></h3><p>Luis F. Recalde, <strong>Anirudh Nallawar</strong>, Guanrui Li</p></article>
+        <article class="publication-entry"><p class="publication-meta">2026 · IEEE IROS Workshop ReS AI · Published poster</p><h3><a href="https://openreview.net/forum?id=P5XEz3FWfg" target="_blank" rel="noopener">VLM-Guided Semantic Safety for Onboard Aerial Autonomy ↗</a></h3><p>Tarunkumar Palanivelan, <strong>Anirudh Nallawar</strong>, Guanrui Li</p></article>
+        <article class="publication-entry"><p class="publication-meta">2021 · ARMS 2021</p><h3><a href="https://www.researchgate.net/publication/358211858_Development_of_Robotic_Arm_Manipulator_mounted_on_Self_Balancing_Two_Wheeled_Mobile_Robot" target="_blank" rel="noopener">Development of Robotic Arm Manipulator mounted on Self Balancing Two Wheeled Mobile Robot ↗</a></h3><p>Pranay Junare, Shaunak Mahajan, Prithvish Taukari, <strong>Anirudh Nallawar</strong>, S. S. Ohol</p><a class="publication-project" href="projects/hubot.html">Explore HuBot 2.0 ↗</a></article>
+      </div>
+    </div></section>
+
     <section class="section skills-section" id="skills">
       <div class="shell">
-        <div class="section-heading compact-heading reveal"><p class="kicker"><span></span> Technical toolkit</p></div>
+        <div class="section-heading compact-heading reveal"><h2>Skills</h2></div>
         <div class="essential-skills reveal" aria-label="Essential technical skills">
-          <div class="skill-cluster"><h3>Programming &amp; platforms</h3><div><span>C++</span><span>Python</span><span>C</span><span>ROS 2</span><span>Linux</span></div></div>
-          <div class="skill-cluster"><h3>Controls &amp; autonomy</h3><div><span>PID</span><span>INDI</span><span>PX4</span><span>Betaflight</span><span>NMPC</span><span>Trajectory Generation</span><span>Task &amp; Motion Planning</span></div></div>
-          <div class="skill-cluster"><h3>Learning &amp; simulation</h3><div><span>PyTorch</span><span>Reinforcement Learning</span><span>PPO</span><span>MuJoCo</span><span>Gazebo</span></div></div>
-          <div class="skill-cluster"><h3>Embedded systems</h3><div><span>STM32</span><span>FreeRTOS</span><span>CAN</span><span>BLE</span><span>Bootloaders &amp; OTA</span></div></div>
+          <div class="skill-cluster"><h3>Programming &amp; platforms</h3><div><span>C++</span><span>Python</span><span>C</span><span>ROS 2</span><span>Linux</span><span>PX4</span><span>Betaflight</span></div></div>
+          <div class="skill-cluster"><h3>Controls &amp; autonomy</h3><div><span>MATLAB</span><span>Simulink</span><span>Stateflow</span><span>PID</span><span>LQR</span><span>INDI</span><span>NMPC</span><span>Trajectory Generation</span><span>Task &amp; Motion Planning</span></div></div>
+          <div class="skill-cluster"><h3>Learning &amp; simulation</h3><div><span>PyTorch</span><span>Reinforcement Learning</span><span>PPO</span><span>MuJoCo</span><span>Genesis</span><span>MJLab</span><span>Gazebo</span><span>Domain Randomization</span><span>Sim-to-Real</span></div></div>
+          <div class="skill-cluster"><h3>Embedded systems</h3><div><span>STM32</span><span>FreeRTOS</span><span>CAN</span><span>UART</span><span>I2C</span><span>BLE</span><span>Bootloaders &amp; OTA</span></div></div>
           <div class="skill-cluster"><h3>Perception</h3><div><span>Computer Vision</span><span>Visual-Inertial Odometry</span><span>Depth Estimation</span><span>Point Clouds</span></div></div>
         </div>
       </div>
@@ -68,106 +79,138 @@
 
     <section class="section border-top" id="projects">
       <div class="shell">
-        <div class="section-heading compact-heading reveal"><p class="kicker"><span></span> Featured projects</p></div>
+        <div class="section-heading compact-heading reveal home-heading"><h2>Selected projects</h2><a class="all-projects-inline" href="#all-projects">All projects <span aria-hidden="true">↗</span></a></div>
         <div class="project-grid featured-grid">
-          <article class="project-tile reveal"><a class="project-tile-media project-tile-media-contain media-white" href="projects/indi-flight.html" aria-label="Explore INDI Flight Control and Benchmarking"><img src="assets/title_card/INDI.jpeg" alt="Quadrotor hardware used for INDI flight-control testing"><span class="project-tile-number">01</span></a><div class="project-tile-body"><p>Flight controls · System identification</p><h3>INDI Flight Control &amp; Benchmarking</h3><a href="projects/indi-flight.html">Explore project <span>↗</span></a></div></article>
-          <article class="project-tile reveal"><a class="project-tile-media project-tile-media-contain media-navy" href="projects/payload-control.html" aria-label="Explore Cable-Suspended Payload Control"><img src="assets/title_card/Quadrotor_Payload_model.png" alt="Quadrotor carrying a cable-suspended payload in simulation"><span class="project-tile-number">02</span></a><div class="project-tile-body"><p>Robotics · Reinforcement learning</p><h3>Cable-Suspended Payload Control</h3><a href="projects/payload-control.html">Explore project <span>↗</span></a></div></article>
-          <article class="project-tile reveal"><a class="project-tile-media project-tile-media-contain media-navy" href="projects/motion-planning.html" aria-label="Explore Task and Motion Planning Framework"><img src="assets/title_card/TAMP.png" alt="Robotic arm performing a block-building task in simulation"><span class="project-tile-number">03</span></a><div class="project-tile-body"><p>Autonomy · Planning</p><h3>Task &amp; Motion Planning Framework</h3><a href="projects/motion-planning.html">Explore project <span>↗</span></a></div></article>
+          <article class="project-tile reveal"><a class="project-tile-media project-tile-media-contain media-white" href="projects/indi-flight.html?v=20261225-4" aria-label="Explore INDI Flight Control and Benchmarking"><img src="assets/title_card/INDI.jpeg" data-preview="assets/project-previews/indi-flight-closeup-4x.gif" alt="Zoomed indoor quadrotor flight demonstration with INDI control"><span class="project-tile-number">01</span></a><div class="project-tile-body"><p>Flight controls · System identification</p><h3>INDI Flight Control &amp; Benchmarking</h3><p class="project-contribution">Integrated INDI control on flight hardware and benchmarked trajectory tracking.</p><a href="projects/indi-flight.html?v=20261225-4">Explore project <span>↗</span></a></div></article>
+          <article class="project-tile reveal"><a class="project-tile-media project-tile-media-contain media-navy" href="projects/onboard-payload-control.html?v=20261225-4" aria-label="Explore Onboard RL Cable-Suspended Payload Control"><img src="assets/onboard-payload/physical_system.png" data-preview="assets/project-previews/onboard-payload-control-wide-4x.gif" alt="Vehicle-observation-based tracking of a cable-suspended payload"><span class="project-tile-number">02</span></a><div class="project-tile-body"><p>Robot learning · Trajectory tracking</p><h3>Onboard RL Cable-Suspended Payload Control</h3><p class="project-contribution">Developed and tested onboard RL control for cable-suspended payload tracking.</p><a href="projects/onboard-payload-control.html?v=20261225-4">Explore project <span>↗</span></a></div></article>
+          <article class="project-tile reveal"><a class="project-tile-media project-tile-media-contain media-navy" href="projects/motion-planning.html?v=20261225-4" aria-label="Explore Task and Motion Planning Framework"><img src="assets/title_card/TAMP.png" data-preview="assets/project-previews/motion-planning-closeup-4x.gif" alt="Robotic arm performing a block-building task in simulation"><span class="project-tile-number">03</span></a><div class="project-tile-body"><p>Autonomy · Planning</p><h3>Task &amp; Motion Planning Framework</h3><p class="project-contribution">Implemented tallest-tower planning and recovery logic for a simulated robot arm.</p><a href="projects/motion-planning.html?v=20261225-4">Explore project <span>↗</span></a></div></article>
         </div>
       </div>
     </section>
 
     <section class="section border-top archive-section" id="archive">
       <div class="shell">
-        <div class="section-heading archive-heading reveal"><p class="kicker"><span></span> Projects by discipline</p><h2>Choose a role to explore relevant work.</h2></div>
+        <div class="discipline-browser"><h2 class="role-browser-title">Explore projects by role</h2>
         <div class="project-role-tabs reveal" role="tablist" aria-label="Project disciplines">
-          <button class="active" type="button" role="tab" aria-selected="true" data-project-role="controls">Controls &amp; Autonomy</button>
+          <button type="button" role="tab" aria-selected="false" data-project-role="controls">Controls &amp; Autonomy</button>
           <button type="button" role="tab" aria-selected="false" data-project-role="learning">Robot Learning</button>
           <button type="button" role="tab" aria-selected="false" data-project-role="embedded">Embedded Systems</button>
           <button type="button" role="tab" aria-selected="false" data-project-role="perception">Perception</button>
+          <button class="active" type="button" role="tab" aria-selected="true" data-project-role="all">All projects</button>
         </div>
         <div class="role-project-groups">
-          <section class="role-project-group reveal" data-role-panel="controls" aria-labelledby="controls-projects"><div class="role-project-heading"><p>01</p><div><h3 id="controls-projects">Controls &amp; autonomy</h3><p>Control design, planning, estimation, and autonomous robot behavior.</p></div></div><div class="role-project-list">
-            <a class="role-project" href="projects/indi-flight.html"><img src="assets/title_card/INDI.jpeg" alt=""><span><small>Flight controls</small><strong>INDI Flight Control &amp; Benchmarking</strong></span><i>→</i></a>
-            <a class="role-project" href="projects/payload-control.html"><img src="assets/title_card/Quadrotor_Payload_model.png" alt=""><span><small>Controls · RL</small><strong>Cable-Suspended Payload Control</strong></span><i>→</i></a>
-            <a class="role-project" href="projects/motion-planning.html"><img src="assets/title_card/TAMP.png" alt=""><span><small>Autonomy · Planning</small><strong>Task &amp; Motion Planning</strong></span><i>→</i></a>
-            <a class="role-project" href="projects/hubot-3.html"><b class="role-project-mark">H3</b><span><small>Humanoid robotics</small><strong>HuBot 3.0</strong></span><i>→</i></a>
-            <a class="role-project" href="projects/quadrotor-control.html"><img src="assets/title_card/quadrotor-control.png" alt=""><span><small>Aerial robotics</small><strong>Quadrotor Control</strong></span><i>→</i></a>
-            <a class="role-project" href="projects/openmanipulator.html"><img src="assets/title_card/open_manipulator.jpeg" alt=""><span><small>Manipulation</small><strong>OpenManipulator Control</strong></span><i>→</i></a>
-            <a class="role-project" href="projects/robocon-2022.html"><img src="assets/robocon2022.jpeg" alt=""><span><small>Competition robotics</small><strong>ROBOCON 2022</strong></span><i>→</i></a>
-            <a class="role-project" href="projects/robocon-2023.html"><img src="assets/robocon2023.jpeg" alt=""><span><small>Competition robotics</small><strong>ROBOCON 2023</strong></span><i>→</i></a>
-          </div></section>
+<section class="role-project-group" data-role-panel="all" aria-label="All projects"><div class="role-project-list"><a class="role-project" href="projects/indi-flight.html?v=20261225-4"><img src="assets/title_card/INDI.jpeg" alt=""><span><small>Flight controls</small><strong>INDI Flight Control &amp; Benchmarking</strong><span class="project-summary">Integrated INDI flight control on hardware and benchmarked trajectory tracking.</span></span><i>→</i></a>
+<a class="role-project" href="projects/payload-control.html?v=20261225-4"><img src="assets/title_card/Quadrotor_Payload_model.png" alt=""><span><small>Controls · RL</small><strong>FLARE Cable-Suspended Payload Control</strong><span class="project-summary">Adapted a FLARE-based RL controller to the lab’s quadrotor and payload in MJLab simulation.</span></span><i>→</i></a>
+<a class="role-project" href="projects/onboard-payload-control.html?v=20261225-4"><img src="assets/onboard-payload/physical_system.png" alt=""><span><small>Robot learning · Trajectory tracking</small><strong>Onboard RL Cable-Suspended Payload Control</strong><span class="project-summary">Onboard RL for tracking suspended-payload trajectories without direct payload-state measurements.</span></span><i>→</i></a>
+<a class="role-project" href="projects/motion-planning.html?v=20261225-4"><img src="assets/title_card/TAMP.png" alt=""><span><small>Autonomy · Planning</small><strong>Task &amp; Motion Planning</strong><span class="project-summary">Implemented tallest-tower assembly and recovery logic for a simulated Franka arm.</span></span><i>→</i></a>
+<a class="role-project" href="projects/quadrotor-control.html?v=20261225-4"><img src="assets/title_card/quadrotor-control.png" alt=""><span><small>Aerial robotics</small><strong>Quadrotor Control</strong><span class="project-summary">Compared PD and LQR controllers for quadrotor trajectory tracking and actuator limits.</span></span><i>→</i></a>
+<a class="role-project" href="projects/openmanipulator.html?v=20261225-4"><img src="assets/title_card/open_manipulator.jpeg" alt=""><span><small>Manipulation</small><strong>OpenManipulator Control</strong><span class="project-summary">Connected forward and inverse kinematics to ROS 2 interfaces for robot-arm control.</span></span><i>→</i></a>
+<a class="role-project" href="projects/einsteinvision.html?v=20261225-4"><img src="assets/title_card/Einstein_Vision.png" alt=""><span><small>3D perception</small><strong>EinsteinVision</strong><span class="project-summary">Trained initial YOLO detectors and created Blender animations for driving-scene perception.</span></span><i>→</i></a>
+<a class="role-project" href="projects/visual-inertial-odometry.html?v=20261225-4"><img src="assets/title_card/VIO.jpg" alt=""><span><small>State estimation</small><strong>Visual-Inertial Odometry</strong><span class="project-summary">Explored classical stereo estimation and learned camera–IMU fusion for motion tracking.</span></span><i>→</i></a>
+<a class="role-project" href="projects/reconstruction.html?v=20261225-4"><img src="assets/title_card/NERF.png" alt=""><span><small>3D reconstruction</small><strong>Structure-from-Motion &amp; NeRF</strong><span class="project-summary">Reconstructed sparse geometry with SfM and trained NeRF on custom vehicle images.</span></span><i>→</i></a>
+<a class="role-project" href="projects/hubot.html?v=20261225-4"><img src="assets/title_card/Hubot_2.png" alt=""><span><small>Robot hardware</small><strong>HuBot 2.0</strong><span class="project-summary">Explored balance and arm manipulation on a two-wheeled robot using ROS and Gazebo.</span></span><i>→</i></a>
+<a class="role-project" href="projects/robocon-2022.html?v=20261225-4"><img src="assets/robocon2022.jpeg" alt=""><span><small>Competition robotics</small><strong>ROBOCON 2022</strong><span class="project-summary">Integrated drive, manipulation, and control hardware for a Lagori-playing competition robot.</span></span><i>→</i></a>
+<a class="role-project" href="projects/robocon-2023.html?v=20261225-4"><img src="assets/robocon2023.jpeg" alt=""><span><small>Competition robotics</small><strong>ROBOCON 2023</strong><span class="project-summary">Developed embedded controls and helped lead integration of two competition robots.</span></span><i>→</i></a>
+<a class="role-project" href="projects/virtual-lab.html?v=20261225-4"><img src="assets/title_card/vlabs.jpg" alt=""><span><small>Microcontrollers</small><strong>Virtual Microcontroller Lab</strong><span class="project-summary">Built interactive microcontroller experiments for learning embedded-system fundamentals.</span></span><i>→</i></a></div></section>
 
-          <section class="role-project-group reveal" data-role-panel="learning" aria-labelledby="learning-projects" hidden><div class="role-project-heading"><p>02</p><div><h3 id="learning-projects">Robot learning</h3><p>Policy learning, reward design, simulation, and multi-agent systems.</p></div></div><div class="role-project-list">
-            <a class="role-project" href="projects/payload-control.html"><img src="assets/title_card/Quadrotor_Payload_model.png" alt=""><span><small>Reinforcement learning</small><strong>Cable-Suspended Payload Control</strong></span><i>→</i></a>
-            <a class="role-project" href="projects/hubot-3.html"><b class="role-project-mark">H3</b><span><small>Humanoid robotics · RL</small><strong>HuBot 3.0</strong></span><i>→</i></a>
-            <a class="role-project" href="projects/rocket-league.html"><b class="role-project-mark role-project-mark-sky">RL</b><span><small>Multi-agent learning</small><strong>Curriculum RL for Rocket League</strong></span><i>→</i></a>
-          </div></section>
+          <section class="role-project-group reveal" data-role-panel="controls" aria-labelledby="controls-projects" hidden><div class="role-project-heading"><div><h3 id="controls-projects">Controls &amp; autonomy</h3><p>Control design, planning, estimation, and autonomous robot behavior.</p></div></div><div class="role-project-list"><a class="role-project" href="projects/onboard-payload-control.html?v=20261225-4"><img src="assets/onboard-payload/physical_system.png" alt=""><span><small>Robot learning · Trajectory tracking</small><strong>Onboard RL Cable-Suspended Payload Control</strong><span class="project-summary">Onboard RL for tracking suspended-payload trajectories without direct payload-state measurements.</span></span><i>→</i></a>
+<a class="role-project" href="projects/indi-flight.html?v=20261225-4"><img src="assets/title_card/INDI.jpeg" alt=""><span><small>Flight controls</small><strong>INDI Flight Control &amp; Benchmarking</strong><span class="project-summary">Integrated INDI flight control on hardware and benchmarked trajectory tracking.</span></span><i>→</i></a>
+<a class="role-project" href="projects/payload-control.html?v=20261225-4"><img src="assets/title_card/Quadrotor_Payload_model.png" alt=""><span><small>Controls · RL</small><strong>FLARE Cable-Suspended Payload Control</strong><span class="project-summary">Adapted a FLARE-based RL controller to the lab’s quadrotor and payload in MJLab simulation.</span></span><i>→</i></a>
+<a class="role-project" href="projects/motion-planning.html?v=20261225-4"><img src="assets/title_card/TAMP.png" alt=""><span><small>Autonomy · Planning</small><strong>Task &amp; Motion Planning</strong><span class="project-summary">Implemented tallest-tower assembly and recovery logic for a simulated Franka arm.</span></span><i>→</i></a>
+<a class="role-project" href="projects/quadrotor-control.html?v=20261225-4"><img src="assets/title_card/quadrotor-control.png" alt=""><span><small>Aerial robotics</small><strong>Quadrotor Control</strong><span class="project-summary">Compared PD and LQR controllers for quadrotor trajectory tracking and actuator limits.</span></span><i>→</i></a>
+<a class="role-project" href="projects/openmanipulator.html?v=20261225-4"><img src="assets/title_card/open_manipulator.jpeg" alt=""><span><small>Manipulation</small><strong>OpenManipulator Control</strong><span class="project-summary">Connected forward and inverse kinematics to ROS 2 interfaces for robot-arm control.</span></span><i>→</i></a>
+<a class="role-project" href="projects/robocon-2022.html?v=20261225-4"><img src="assets/robocon2022.jpeg" alt=""><span><small>Competition robotics</small><strong>ROBOCON 2022</strong><span class="project-summary">Integrated drive, manipulation, and control hardware for a Lagori-playing competition robot.</span></span><i>→</i></a>
+<a class="role-project" href="projects/robocon-2023.html?v=20261225-4"><img src="assets/robocon2023.jpeg" alt=""><span><small>Competition robotics</small><strong>ROBOCON 2023</strong><span class="project-summary">Developed embedded controls and helped lead integration of two competition robots.</span></span><i>→</i></a></div></section>
 
-          <section class="role-project-group reveal" data-role-panel="perception" aria-labelledby="perception-projects" hidden><div class="role-project-heading"><p>04</p><div><h3 id="perception-projects">Perception &amp; estimation</h3><p>Visual sensing, state estimation, depth, and 3D reconstruction.</p></div></div><div class="role-project-list">
-            <a class="role-project" href="projects/einsteinvision.html"><img src="assets/title_card/Einstein_Vision.png" alt=""><span><small>3D perception</small><strong>EinsteinVision</strong></span><i>→</i></a>
-            <a class="role-project" href="projects/visual-inertial-odometry.html"><img src="assets/title_card/VIO.jpg" alt=""><span><small>State estimation</small><strong>Visual-Inertial Odometry</strong></span><i>→</i></a>
-            <a class="role-project" href="projects/reconstruction.html"><img src="assets/title_card/NERF.png" alt=""><span><small>3D reconstruction</small><strong>Structure-from-Motion &amp; NeRF</strong></span><i>→</i></a>
-            <a class="role-project" href="projects/payload-control.html"><img src="assets/title_card/Quadrotor_Payload_model.png" alt=""><span><small>Payload-state estimation</small><strong>Cable-Suspended Payload Control</strong></span><i>→</i></a>
-          </div></section>
+          <section class="role-project-group reveal" data-role-panel="learning" aria-labelledby="learning-projects" hidden><div class="role-project-heading"><div><h3 id="learning-projects">Robot learning</h3><p>Policy learning, reward design, simulation, and multi-agent systems.</p></div></div><div class="role-project-list"><a class="role-project" href="projects/onboard-payload-control.html?v=20261225-4"><img src="assets/onboard-payload/physical_system.png" alt=""><span><small>Robot learning · Trajectory tracking</small><strong>Onboard RL Cable-Suspended Payload Control</strong><span class="project-summary">Onboard RL for tracking suspended-payload trajectories without direct payload-state measurements.</span></span><i>→</i></a>
+<a class="role-project" href="projects/payload-control.html?v=20261225-4"><img src="assets/title_card/Quadrotor_Payload_model.png" alt=""><span><small>Reinforcement learning</small><strong>FLARE Cable-Suspended Payload Control</strong><span class="project-summary">Adapted a FLARE-based RL controller to the lab’s quadrotor and payload in MJLab simulation.</span></span><i>→</i></a></div></section>
 
-          <section class="role-project-group reveal" data-role-panel="embedded" aria-labelledby="embedded-projects" hidden><div class="role-project-heading"><p>03</p><div><h3 id="embedded-projects">Embedded systems</h3><p>Firmware, real-time control, communication, and hardware integration.</p></div></div><div class="role-project-list">
-            <a class="role-project" href="projects/indi-flight.html"><img src="assets/title_card/INDI.jpeg" alt=""><span><small>Flight firmware</small><strong>INDI Flight Control &amp; Benchmarking</strong></span><i>→</i></a>
-            <a class="role-project" href="projects/virtual-lab.html"><img src="assets/title_card/vlabs.jpg" alt=""><span><small>Microcontrollers</small><strong>Virtual Microcontroller Lab</strong></span><i>→</i></a>
-            <a class="role-project" href="projects/hubot.html"><img src="assets/title_card/Hubot_2.png" alt=""><span><small>Robot hardware</small><strong>HuBot 2.0</strong></span><i>→</i></a>
-            <a class="role-project" href="projects/openmanipulator.html"><img src="assets/title_card/open_manipulator.jpeg" alt=""><span><small>Actuator control</small><strong>OpenManipulator Control</strong></span><i>→</i></a>
-            <a class="role-project" href="projects/robocon-2022.html"><img src="assets/robocon2022.jpeg" alt=""><span><small>Robot integration</small><strong>ROBOCON 2022</strong></span><i>→</i></a>
-            <a class="role-project" href="projects/robocon-2023.html"><img src="assets/robocon2023.jpeg" alt=""><span><small>Robot integration</small><strong>ROBOCON 2023</strong></span><i>→</i></a>
-          </div></section>
+          <section class="role-project-group reveal" data-role-panel="perception" aria-labelledby="perception-projects" hidden><div class="role-project-heading"><div><h3 id="perception-projects">Perception &amp; estimation</h3><p>Visual sensing, state estimation, depth, and 3D reconstruction.</p></div></div><div class="role-project-list"><a class="role-project" href="projects/einsteinvision.html?v=20261225-4"><img src="assets/title_card/Einstein_Vision.png" alt=""><span><small>3D perception</small><strong>EinsteinVision</strong><span class="project-summary">Trained initial YOLO detectors and created Blender animations for driving-scene perception.</span></span><i>→</i></a>
+<a class="role-project" href="projects/visual-inertial-odometry.html?v=20261225-4"><img src="assets/title_card/VIO.jpg" alt=""><span><small>State estimation</small><strong>Visual-Inertial Odometry</strong><span class="project-summary">Explored classical stereo estimation and learned camera–IMU fusion for motion tracking.</span></span><i>→</i></a>
+<a class="role-project" href="projects/reconstruction.html?v=20261225-4"><img src="assets/title_card/NERF.png" alt=""><span><small>3D reconstruction</small><strong>Structure-from-Motion &amp; NeRF</strong><span class="project-summary">Reconstructed sparse geometry with SfM and trained NeRF on custom vehicle images.</span></span><i>→</i></a>
+<a class="role-project" href="projects/payload-control.html?v=20261225-4"><img src="assets/title_card/Quadrotor_Payload_model.png" alt=""><span><small>Payload-state estimation</small><strong>FLARE Cable-Suspended Payload Control</strong><span class="project-summary">Adapted a FLARE-based RL controller to the lab’s quadrotor and payload in MJLab simulation.</span></span><i>→</i></a></div></section>
+
+          <section class="role-project-group reveal" data-role-panel="embedded" aria-labelledby="embedded-projects" hidden><div class="role-project-heading"><div><h3 id="embedded-projects">Embedded systems</h3><p>Firmware, real-time control, communication, and hardware integration.</p></div></div><div class="role-project-list"><a class="role-project" href="projects/indi-flight.html?v=20261225-4"><img src="assets/title_card/INDI.jpeg" alt=""><span><small>Flight firmware</small><strong>INDI Flight Control &amp; Benchmarking</strong><span class="project-summary">Integrated INDI flight control on hardware and benchmarked trajectory tracking.</span></span><i>→</i></a>
+<a class="role-project" href="projects/openmanipulator.html?v=20261225-4"><img src="assets/title_card/open_manipulator.jpeg" alt=""><span><small>Actuator control</small><strong>OpenManipulator Control</strong><span class="project-summary">Connected forward and inverse kinematics to ROS 2 interfaces for robot-arm control.</span></span><i>→</i></a>
+<a class="role-project" href="projects/hubot.html?v=20261225-4"><img src="assets/title_card/Hubot_2.png" alt=""><span><small>Robot hardware</small><strong>HuBot 2.0</strong><span class="project-summary">Explored balance and arm manipulation on a two-wheeled robot using ROS and Gazebo.</span></span><i>→</i></a>
+<a class="role-project" href="projects/robocon-2022.html?v=20261225-4"><img src="assets/robocon2022.jpeg" alt=""><span><small>Robot integration</small><strong>ROBOCON 2022</strong><span class="project-summary">Integrated drive, manipulation, and control hardware for a Lagori-playing competition robot.</span></span><i>→</i></a>
+<a class="role-project" href="projects/robocon-2023.html?v=20261225-4"><img src="assets/robocon2023.jpeg" alt=""><span><small>Robot integration</small><strong>ROBOCON 2023</strong><span class="project-summary">Developed embedded controls and helped lead integration of two competition robots.</span></span><i>→</i></a>
+<a class="role-project" href="projects/virtual-lab.html?v=20261225-4"><img src="assets/title_card/vlabs.jpg" alt=""><span><small>Microcontrollers</small><strong>Virtual Microcontroller Lab</strong><span class="project-summary">Built interactive microcontroller experiments for learning embedded-system fundamentals.</span></span><i>→</i></a></div></section>
+        </div>
         </div>
       </div>
     </section>
 
     <section class="section border-top" id="work">
       <div class="shell">
-        <div class="section-heading compact-heading reveal"><p class="kicker"><span></span> Experience</p></div>
+        <div class="section-heading compact-heading reveal"><h2>Experience</h2></div>
         <div class="work-list">
-          <article class="work-item reveal"><div class="work-meta"><p>Jan 2026 — Present</p><p>Worcester, MA</p></div><div class="work-copy"><h3>Graduate Research Volunteer</h3><h4>Aerial Controls &amp; Perception Lab · WPI</h4><p>Developing autonomous control and onboard payload-state estimation for quadrotors carrying cable-suspended loads. Built a GPU-accelerated PPO training pipeline with 2,048 parallel environments at approximately 33K transitions/s—about 30× faster than the CPU pipeline—and integrated INDI flight control into Betaflight.</p></div><div class="experience-visual aerial-visual" aria-label="Animated quadrotor"><div class="drone hero-drone experience-drone" aria-hidden="true"><div class="quad-arm arm-nw"></div><div class="quad-arm arm-ne"></div><div class="quad-arm arm-sw"></div><div class="quad-arm arm-se"></div><div class="quad-rotor rotor-nw"><i></i><b></b></div><div class="quad-rotor rotor-ne"><i></i><b></b></div><div class="quad-rotor rotor-sw"><i></i><b></b></div><div class="quad-rotor rotor-se"><i></i><b></b></div><div class="drone-body"><span></span></div></div></div></article>
-          <article class="work-item reveal"><div class="work-meta"><p>Jan 2023 — Jun 2025</p><p>India</p></div><div class="work-copy"><h3>Embedded Software Engineer</h3><h4>BGAUSS Auto Pvt. Ltd.</h4><p>Developed production VCU and instrument-cluster firmware supporting approximately 2,000 electric two-wheelers per month. Built BLE OTA updates deployed across approximately 10,000 vehicles, reducing update time from two hours to five minutes and improving update success from about 90% to 97%. Reduced safety-feature false triggers from approximately 50% to 5% through vehicle-state gating and field validation.</p></div><div class="experience-visual firmware-visual" aria-label="Animated VCU controlling an electric two-wheeler"><div class="ecu-chip"><span>VCU</span><i></i><i></i><i></i><i></i></div><div class="vcu-link"><i></i><i></i><i></i></div><div class="electric-scooter"><div class="scooter-wheel rear"><i></i></div><div class="scooter-wheel front"><i></i></div><div class="scooter-frame"></div><div class="scooter-floor"><i></i></div><div class="scooter-seat"></div><div class="scooter-stem"></div><div class="scooter-handle"></div><div class="scooter-battery"><span></span></div><div class="scooter-motor"></div><div class="scooter-light"></div></div><b>CAN</b><b>BLE</b><b>OTA</b></div></article>
+          <article class="work-item reveal"><div class="work-meta"><p>Jan 2026 — Present</p><p>Worcester, MA</p></div><div class="work-copy"><h3>Graduate Researcher &amp; Engineering Lead</h3><h4>Aerial Controls &amp; Perception Lab · WPI</h4>
+<p>Work on autonomous quadrotor flight using reinforcement learning, NMPC, and INDI control. Lead the lab’s engineering workflow, developing shared flight platforms, integration tools, and documentation for the research team.</p>
+<p><a class="experience-lab-link" href="experience/acp-lab.html?v=20261225-4">Explore my work at ACP Lab <span aria-hidden="true">↗</span></a></p></div></article>
+          <article class="work-item reveal"><div class="work-meta"><p>Jan 2023 — Jun 2025</p><p>India</p></div><div class="work-copy"><h3>Embedded Software Engineer</h3><h4>BGAUSS Auto Pvt. Ltd.</h4><p>Developed embedded firmware for electric two-wheelers at BGAUSS, working on vehicle control logic, CAN communication, BLE firmware updates, and IMU-based safety features. My work involved hardware integration, vehicle testing, and resolving issues found in production.</p><p><a class="experience-lab-link" href="experience/bgauss.html?v=20261225-4">Explore my work at BGAUSS <span aria-hidden="true">↗</span></a></p></div></article>
+          <article class="work-item reveal">
+            <div class="work-meta"><p>Sep 2025 — Present</p><p>Worcester, MA · Part-time</p></div>
+            <div class="work-copy">
+              <h3>Teaching &amp; Academic Support</h3>
+              <h4>Worcester Polytechnic Institute</h4>
+              <details class="academic-details">
+                <summary>View teaching roles <span aria-hidden="true">⌄</span></summary>
+              <div class="academic-role">
+                <h5>Graduate Tutor · ECE 2010</h5>
+                <span class="academic-dates">Aug 2026 — Dec 2026</span>
+                <p>Graded tests, conducted lab experiments for 35 students per lab session, and held help sessions to explain course concepts and answer students’ questions.</p>
+              </div>
+              <div class="academic-role">
+                <h5>Graduate Assistant · RBE 500 &amp; RBE 501</h5>
+                <span class="academic-dates">Jun 2026 — Jul 2026</span>
+                <p>Supported Prof. Mahdi Agheli’s robotics courses through assignment feedback, student support, grading coordination, and assessment preparation.</p>
+              </div>
+              <div class="academic-role">
+                <h5>Exam Proctor</h5>
+                <span class="academic-dates">Sep 2025 — Present</span>
+                <p>Proctor in-person examinations and ensure compliance with university testing procedures.</p>
+              </div>
+              </details>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="section border-top" id="about">
-      <div class="shell about-grid">
-        <div class="section-heading reveal"><p class="kicker"><span></span> About</p><h2>Robotics by profession. Curious by nature.</h2></div>
-        <div class="about-copy reveal">
-          <p>I’m Anirudh, a Robotics Engineering graduate student at Worcester Polytechnic Institute. Before graduate school, I worked as an Embedded Software Engineer at BGAUSS Auto, building production software for electric two-wheelers.</p>
-          <p>Outside robotics, I enjoy gaming, watching sci-fi thrillers, and photography. Games keep me curious about interactive worlds, sci-fi feeds my imagination, and photography gives me a reason to slow down and notice the details around me.</p>
-          <div class="capabilities">
-            <div><h3>Gaming</h3><p>Interactive worlds, competition, and a good challenge.</p></div>
-            <div><h3>Sci-fi thrillers</h3><p>Big ideas, unfamiliar worlds, and stories that keep unfolding.</p></div>
-            <div><h3>Photography</h3><p>Landscapes, everyday moments, and details worth preserving.</p></div>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <section class="section border-top education">
       <div class="shell">
-        <p class="kicker reveal"><span></span> Education</p>
+        <h2 class="reveal">Education</h2>
         <div class="education-row reveal"><p>Aug 2025 — May 2027 (expected)</p><div><h3>Worcester Polytechnic Institute</h3><p>M.S. Robotics Engineering · GPA 4.0/4.0</p></div></div>
         <div class="education-row reveal"><p>Aug 2019 — May 2023</p><div><h3>College of Engineering Pune</h3><p>B.Tech Instrumentation & Control Engineering · Minor in Computer Science · GPA 8.42/10</p></div></div>
       </div>
     </section>
 
-    <section class="section border-top" id="recognition"><div class="shell"><div class="section-heading compact-heading reveal"><p class="kicker"><span></span> Recognition & leadership</p></div><div class="work-list">
+    <section class="section border-top" id="recognition"><div class="shell"><div class="section-heading compact-heading reveal"><h2>Recognition & leadership</h2></div><div class="work-list">
 <article class="work-item reveal"><div class="work-meta"><p>Jun 2022 — Jun 2023</p></div><div class="work-copy"><h3>Team Captain & Secretary</h3><h4>Robot Study Circle · COEP</h4><p>Led a 30-member multidisciplinary team and development of 10+ robotic systems and prototypes. Coordinated technical priorities within an approximately ₹12 lakh annual club budget and secured approximately ₹1 lakh in external sponsorship. The ROBOCON 2023 team placed fifth nationally among 50+ teams.</p></div></article>
-<article class="work-item reveal"><div class="work-meta"><p>Jul 2024</p></div><div class="work-copy"><h3>Published patent application</h3><h4>Instrument Cluster for Use with Vehicle</h4><p>Application no. 202421047935.</p></div></article>
-<article class="work-item reveal"><div class="work-meta"><p>Dec 2021</p></div><div class="work-copy"><h3>Robotics publication · ARMS’21</h3><p>Development of Robotic Arm Manipulator mounted on Self Balancing Two-Wheeled Mobile Robot.</p></div></article>
-<article class="work-item reveal"><div class="work-meta"><p>2021 — 2023</p></div><div class="work-copy"><h3>Awards</h3><p>Second place, MATLAB Modelling Award at ROBOCON 2023; Dedication and Invaluable Contribution Award, COEP (2023); second place, Virtual Robotics at MindSpark’21.</p></div></article>
+
+<article class="work-item reveal"><div class="work-meta"><p>2021 — 2023</p></div><div class="work-copy"><h3>Awards</h3><p>Second place · MATLAB Modelling Award, ROBOCON 2023</p><p>Dedication and Invaluable Contribution Award · COEP, 2023</p><p>Second place · Virtual Robotics, MindSpark’21</p></div></article>
 </div></div></section>
+
+    <section class="section border-top" id="about">
+      <div class="shell about-grid">
+        <div class="section-heading reveal"><h2>About</h2></div>
+        <div class="about-copy reveal">
+          <p>Outside robotics, I enjoy gaming, sci-fi thrillers, and photography.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="contact border-top" id="contact">
       <div class="shell reveal">
         <p class="kicker"><span></span> Start a conversation</p>
-        <h2>Have a machine worth making smarter?</h2>
+        <h2>Have something I can work on?</h2>
         <p>I’m looking for opportunities in embedded software, robotics, controls, and autonomous systems.</p>
+        <div class="contact-emails">
         <a class="button primary" href="mailto:anirudhnallawar02@gmail.com">anirudhnallawar02@gmail.com <span>↗</span></a>
+        <a class="button primary" href="mailto:arnallawar@wpi.edu">arnallawar@wpi.edu <span>↗</span></a>
+        </div>
       </div>
     </section>
   </main>
