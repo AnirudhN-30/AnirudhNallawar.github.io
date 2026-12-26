@@ -314,29 +314,6 @@ function initializeDroneScene() {
 }
 window.addEventListener('DOMContentLoaded', initializeDroneScene);
 
-function initializePageSky() {
-  if (!document.body.classList.contains('minimal-home')) return;
-  const cloud = document.querySelector('.sky-cloud');
-  const drone = document.querySelector('.tiny-drone');
-  if (!cloud || !drone) return;
-  const layer = document.createElement('div');
-  layer.className = 'page-sky';
-  layer.setAttribute('aria-hidden', 'true');
-  const positions = [[7,12],[84,8],[31,32],[94,45],[5,68],[70,76],[40,92],[54,10],[18,52],[83,93],[58,57],[96,24]];
-  positions.forEach(([x,y], index) => {
-    const icon = (index % 2 === 0 ? cloud : drone).cloneNode(true);
-    icon.setAttribute('class', index % 2 === 0 ? 'page-sky-cloud' : 'page-sky-drone');
-    icon.style.left = `${x}%`;
-    icon.style.top = `${y}%`;
-    icon.style.setProperty('--sky-duration', `${22 + Math.random() * 20}s`);
-    icon.style.setProperty('--sky-delay', `${-Math.random() * 30}s`);
-    icon.style.setProperty('--sky-drift', `${12 + Math.random() * 24}px`);
-    layer.appendChild(icon);
-  });
-  document.body.prepend(layer);
-}
-window.addEventListener('DOMContentLoaded', initializePageSky);
-
 // Section companions share the portrait robot's simple outline style.
 function initializeSectionRobots() {
   if (!document.body.classList.contains('minimal-home')) return;
